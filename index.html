@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A bilingual, buildless workspace for research results, training progress, architecture, and evidence.">
+  <title>SwanLab Research Workbench</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home"><img src="./assets/mark.svg" width="34" height="34" alt=""><span>SwanLab <b>Research Workbench</b></span></a>
+    <div class="site-actions">
+      <a class="subtle-link" href="https://github.com/tonygyf/swanlab-research-workbench" data-copy="source">Source</a>
+      <button class="language" type="button" id="language" aria-label="切换到中文" lang="zh-CN">中文</button>
+    </div>
+  </header>
+  <main>
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+    <section id="home" class="home" aria-labelledby="home-title" hidden>
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow" data-copy="community">INDEPENDENT COMMUNITY PROJECT</span>
+          <h1 id="home-title" data-copy="heroTitle">One workbench for the whole experiment.</h1>
+          <p data-copy="heroText">Follow a run from first metric to final evidence. See what changed in the model, then inspect the examples behind the score.</p>
+          <div class="home-actions">
+            <a class="primary-button" href="#results" data-copy="openDemo">Open the demo workbench</a>
+            <a class="text-button" href="./data/experiment.json" download data-copy="getData">Download example JSON</a>
+          </div>
+        </div>
+        <div class="hero-preview" aria-hidden="true">
+          <div class="preview-head"><span class="preview-dots"><i></i><i></i><i></i></span><span data-copy="preview">WORKBENCH PREVIEW</span></div>
+          <div class="preview-content">
+            <div class="preview-chart">
+              <span data-copy="resultDemo">EXAMPLE · VALIDATION SCORE</span>
+              <strong>89.10<small>%</small></strong>
+              <svg viewBox="0 0 320 64" focusable="false"><path class="preview-area" d="M0 57L43 49 83 54 119 29 161 34 204 19 239 24 280 10 320 4V64H0Z"/><path d="M0 57L43 49 83 54 119 29 161 34 204 19 239 24 280 10 320 4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+            </div>
+            <div class="preview-flow"><span data-copy="input">Input</span><i></i><span data-copy="encoder">Encoder</span><i></i><span data-copy="match">Matcher</span></div>
+          </div>
+        </div>
+      </div>
+      <nav class="home-index" id="home-index" aria-label="Workbench views"></nav>
+      <section class="start-band">
+        <div><h2 data-copy="ownData">Try it with your own experiment</h2><p data-copy="ownDataText">Use the example JSON as a template. Preview a local file in your browser before publishing it.</p></div>
+        <a class="text-button" href="#results" id="home-import" data-copy="tryLocal">Preview a JSON file</a>
+      </section>
+    </section>
+    <section id="workspace" class="workspace" aria-label="Research workbench" hidden>
+      <aside class="rail" id="sidebar"></aside>
+      <div class="workbench">
+        <div id="project-header" class="project-header"></div>
+        <nav id="tabs" class="segmented" aria-label="Workbench views"></nav>
+        <div id="view"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span data-copy="footer">An independent community project inspired by SwanLab.</span><a href="https://github.com/tonygyf/swanlab-research-workbench/blob/main/LICENSE">MIT</a></footer>
+  <input id="json-file" type="file" accept=".json,application/json" hidden>
+</body>
+</html>
