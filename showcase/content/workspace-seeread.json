@@ -1,0 +1,43 @@
+{
+  "name": "SeeRead",
+  "title": "识别与检测",
+  "description": "识别与检测 · 检测与转写误差的分阶段对照",
+  "accent": "#28788d",
+  "deep": "#225468",
+  "chips": [
+    "SeeRead",
+    "合成数据",
+    "Demo split"
+  ],
+  "goal": "用同一批合成样本检查检测与转写误差的分阶段对照在演示工作流中的接入和指标记录方式。",
+  "flows": [
+    "低照度场景图",
+    "See 检测",
+    "裁剪与方向校正",
+    "Read 转写",
+    "整链 Spotting"
+  ],
+  "hero": [
+    "整链 Spotting F1 · 候选分支",
+    "76.2%",
+    "合成演示 · Demo split",
+    "生成值，不代表真实实验。"
+  ],
+  "cards": [
+    [
+      "原结构基线",
+      "72.6%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ],
+    [
+      "等条件对照",
+      "74.4%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ]
+  ],
+  "chain": "/diagrams/modules.html?project=seeread",
+  "detail": "/comparison/",
+  "history": "/showcase/content/demo-seeread.txt"
+}

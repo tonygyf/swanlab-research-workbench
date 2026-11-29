@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPPD · 数据流与方法</title>
+<link rel="stylesheet" href="./restart-chain.css?v=2">
+<link rel="stylesheet" href="./cppd.css">
+<script src="./chain-figures.js" defer></script>
+<script src="./cppd.js" defer></script>
+</head>
+<body>
+<main class="explorer">
+  <header class="headline"><div><h1 id="heading"></h1><p id="subheading"></p></div>
+    <div class="actions"><button id="training" type="button" aria-pressed="true">训练数据流</button><button id="play" type="button" aria-pressed="true">暂停动效</button></div></header>
+  <nav id="variants" aria-label="CPPD 方法"></nav>
+  <section class="scene" aria-label="模型和训练数据流">
+    <div class="lane"><h2>推理主链</h2><span>一次并行解码 · EOS 截断</span></div>
+    <div id="rail" class="rail"></div>
+    <section id="training-lane"><div class="lane"><h2>每批训练</h2><span>暖色标出方法改动</span></div><div id="slots" class="slots"></div><p class="feedback" id="feedback"></p></section>
+  </section>
+  <section id="parts" aria-label="部件子步骤"><div id="pieces"></div></section>
+  <section class="inspector" aria-label="当前部件">
+    <div id="mechanism" class="mechanism"></div>
+    <div class="explain" aria-live="polite"><span id="badge" class="evidence-tag"></span><h2 id="detail"></h2><p id="explain"></p><a href="https://ieeexplore.ieee.org/document/10902187/" target="_blank" rel="noopener">CPPD 原论文 · TPAMI 2025 ↗</a></div>
+  </section>
+  <section id="branch-record" class="branch-record" hidden></section>
+  <p class="footer-note">裁图、曲线和分支数值均为合成演示。</p>
+</main>
+</body>
+</html>

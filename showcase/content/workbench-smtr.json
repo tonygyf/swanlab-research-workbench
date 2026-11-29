@@ -1,0 +1,149 @@
+{
+  "name": "SMTR",
+  "title": "子串匹配与长文本识别",
+  "description": "子串匹配与长文本识别 · Focal 调制中的局部卷积分支替换",
+  "goal": "用同一批合成样本检查Focal 调制中的局部卷积分支替换在演示工作流中的接入和指标记录方式。",
+  "tags": [
+    "SMTR",
+    "合成数据",
+    "Demo split"
+  ],
+  "theme": {
+    "accent": "#bd6b30",
+    "deep": "#92501f",
+    "soft": "#edf2fb",
+    "heroDeep": "#92501f"
+  },
+  "links": {
+    "native": "/charts/?project=smtr&view=curves",
+    "walk": "/diagrams/modules.html?project=smtr"
+  },
+  "activity": {
+    "format": "phases",
+    "file": "content/activity-smtr.json"
+  },
+  "metrics": [
+    {
+      "label": "原结构基线 · 长文本 W-Avg",
+      "value": 70.3,
+      "unit": "%",
+      "dataset": "合成演示",
+      "split": "Demo",
+      "samples": 120,
+      "evidence": "由示例生成",
+      "model": "原结构基线"
+    },
+    {
+      "label": "等条件对照 · 长文本 W-Avg",
+      "value": 72.1,
+      "unit": "%",
+      "dataset": "合成演示",
+      "split": "Demo",
+      "samples": 120,
+      "evidence": "由示例生成",
+      "model": "等条件对照"
+    },
+    {
+      "label": "候选分支 · 长文本 W-Avg",
+      "value": 73.9,
+      "unit": "%",
+      "dataset": "合成演示",
+      "split": "Demo",
+      "samples": 120,
+      "evidence": "由示例生成",
+      "model": "候选分支"
+    }
+  ],
+  "flow": {
+    "description": "子串匹配与长文本识别 · Focal 调制中的局部卷积分支替换",
+    "nodes": [
+      {
+        "id": "stage-0",
+        "title": "文字裁片",
+        "input": "图像",
+        "output": "归一化张量",
+        "figure": "photo",
+        "parts": [
+          "接收图像。",
+          "执行文字裁片，产生归一化张量。"
+        ]
+      },
+      {
+        "id": "stage-1",
+        "title": "卷积入口",
+        "input": "图像张量",
+        "output": "空间特征网格",
+        "figure": "conv",
+        "parts": [
+          "接收图像张量。",
+          "执行卷积入口，产生空间特征网格。"
+        ]
+      },
+      {
+        "id": "stage-2",
+        "title": "Focal 调制",
+        "input": "网格特征",
+        "output": "多尺度门控上下文",
+        "figure": "scales",
+        "parts": [
+          "接收网格特征。",
+          "执行Focal 调制，产生多尺度门控上下文。",
+          "实验分支在此检查Focal 调制中的局部卷积分支替换。"
+        ]
+      },
+      {
+        "id": "stage-3",
+        "title": "视觉与子串匹配",
+        "input": "图像特征与已读子串",
+        "output": "匹配特征",
+        "figure": "attention",
+        "parts": [
+          "接收图像特征与已读子串。",
+          "执行视觉与子串匹配，产生匹配特征。"
+        ]
+      },
+      {
+        "id": "stage-4",
+        "title": "读出与反馈",
+        "input": "匹配特征",
+        "output": "下一字符与新查询",
+        "figure": "logits",
+        "parts": [
+          "接收匹配特征。",
+          "执行读出与反馈，产生下一字符与新查询。"
+        ]
+      }
+    ],
+    "feedback": "读出与反馈 → 已读子串查询 → 视觉与子串匹配"
+  },
+  "methods": [
+    {
+      "label": "原结构基线",
+      "stage": "stage-2",
+      "status": "合成演示",
+      "detail": "接收网格特征。 执行Focal 调制，产生多尺度门控上下文。 实验分支在此检查Focal 调制中的局部卷积分支替换。"
+    },
+    {
+      "label": "等条件对照",
+      "stage": "stage-2",
+      "status": "合成演示",
+      "detail": "接收网格特征。 执行Focal 调制，产生多尺度门控上下文。 实验分支在此检查Focal 调制中的局部卷积分支替换。"
+    },
+    {
+      "label": "候选分支",
+      "stage": "stage-2",
+      "status": "合成演示",
+      "detail": "Focal 调制中的局部卷积分支替换。替换前后沿用同一输入输出定义，结果仅为合成。"
+    }
+  ],
+  "history": [
+    {
+      "label": "公开演示数据说明",
+      "href": "/showcase/content/demo-smtr.txt"
+    },
+    {
+      "label": "合成实验记录",
+      "href": "/charts/?project=smtr&view=curves"
+    }
+  ]
+}

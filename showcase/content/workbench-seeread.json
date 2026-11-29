@@ -1,0 +1,148 @@
+{
+  "name": "SeeRead",
+  "title": "识别与检测",
+  "description": "识别与检测 · 检测与转写误差的分阶段对照",
+  "goal": "用同一批合成样本检查检测与转写误差的分阶段对照在演示工作流中的接入和指标记录方式。",
+  "tags": [
+    "SeeRead",
+    "合成数据",
+    "Demo split"
+  ],
+  "theme": {
+    "accent": "#28788d",
+    "deep": "#225468",
+    "soft": "#edf2fb",
+    "heroDeep": "#225468"
+  },
+  "links": {
+    "native": "/charts/?project=seeread&view=curves",
+    "walk": "/diagrams/modules.html?project=seeread"
+  },
+  "activity": {
+    "format": "phases",
+    "file": "content/activity-seeread.json"
+  },
+  "metrics": [
+    {
+      "label": "原结构基线 · 整链 Spotting F1",
+      "value": 72.6,
+      "unit": "%",
+      "dataset": "合成演示",
+      "split": "Demo",
+      "samples": 120,
+      "evidence": "由示例生成",
+      "model": "原结构基线"
+    },
+    {
+      "label": "等条件对照 · 整链 Spotting F1",
+      "value": 74.4,
+      "unit": "%",
+      "dataset": "合成演示",
+      "split": "Demo",
+      "samples": 120,
+      "evidence": "由示例生成",
+      "model": "等条件对照"
+    },
+    {
+      "label": "候选分支 · 整链 Spotting F1",
+      "value": 76.2,
+      "unit": "%",
+      "dataset": "合成演示",
+      "split": "Demo",
+      "samples": 120,
+      "evidence": "由示例生成",
+      "model": "候选分支"
+    }
+  ],
+  "flow": {
+    "description": "识别与检测 · 检测与转写误差的分阶段对照",
+    "nodes": [
+      {
+        "id": "stage-0",
+        "title": "低照度场景图",
+        "input": "场景图",
+        "output": "输入张量",
+        "figure": "photo",
+        "parts": [
+          "接收场景图。",
+          "执行低照度场景图，产生输入张量。"
+        ]
+      },
+      {
+        "id": "stage-1",
+        "title": "See 检测",
+        "input": "输入张量",
+        "output": "候选文字框",
+        "figure": "scales",
+        "parts": [
+          "接收输入张量。",
+          "执行See 检测，产生候选文字框。"
+        ]
+      },
+      {
+        "id": "stage-2",
+        "title": "裁剪与方向校正",
+        "input": "候选文字框",
+        "output": "校正裁片",
+        "figure": "resize",
+        "parts": [
+          "接收候选文字框。",
+          "执行裁剪与方向校正，产生校正裁片。",
+          "实验分支在此检查检测与转写误差的分阶段对照。"
+        ]
+      },
+      {
+        "id": "stage-3",
+        "title": "Read 转写",
+        "input": "校正裁片",
+        "output": "字符序列",
+        "figure": "logits",
+        "parts": [
+          "接收校正裁片。",
+          "执行Read 转写，产生字符序列。"
+        ]
+      },
+      {
+        "id": "stage-4",
+        "title": "整链 Spotting",
+        "input": "检测框和转写",
+        "output": "带位置的文字实例",
+        "figure": "target",
+        "parts": [
+          "接收检测框和转写。",
+          "执行整链 Spotting，产生带位置的文字实例。"
+        ]
+      }
+    ]
+  },
+  "methods": [
+    {
+      "label": "原结构基线",
+      "stage": "stage-2",
+      "status": "合成演示",
+      "detail": "接收候选文字框。 执行裁剪与方向校正，产生校正裁片。 实验分支在此检查检测与转写误差的分阶段对照。"
+    },
+    {
+      "label": "等条件对照",
+      "stage": "stage-2",
+      "status": "合成演示",
+      "detail": "接收候选文字框。 执行裁剪与方向校正，产生校正裁片。 实验分支在此检查检测与转写误差的分阶段对照。"
+    },
+    {
+      "label": "候选分支",
+      "stage": "stage-2",
+      "status": "合成演示",
+      "detail": "检测与转写误差的分阶段对照。替换前后沿用同一输入输出定义，结果仅为合成。"
+    }
+  ],
+  "history": [
+    {
+      "label": "公开演示数据说明",
+      "href": "/showcase/content/demo-seeread.txt"
+    },
+    {
+      "label": "合成实验记录",
+      "href": "/charts/?project=seeread&view=curves"
+    }
+  ]
+}

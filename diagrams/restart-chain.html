@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVTRv2 · 重启验证链路</title>
+<link rel="stylesheet" href="./restart-chain.css?v=2">
+<script src="./chain-figures.js" defer></script>
+<script src="./restart-chain.js?v=2" defer></script>
+</head>
+<body>
+<div class="explorer">
+  <header class="headline"><div><h1>从合成裁图到转写</h1><p>沿同一张合成文字裁图查看像素、特征和字符路径。</p></div>
+    <div class="actions"><button id="training" type="button" aria-pressed="true">训练数据流</button><button id="explode" type="button" aria-expanded="true" aria-controls="parts">部件拆解</button><button id="play" type="button" aria-pressed="true">暂停动效</button></div>
+  </header>
+  <div class="selectors"><nav id="variants" aria-label="实验对照"></nav><nav id="samples" aria-label="合成样本"></nav></div>
+  <p id="sample-caption" class="sample-caption"></p>
+  <div class="scene">
+    <div class="lane"><h2>推理主链</h2><span>实线 · LR 到转写</span></div>
+    <div id="rail" class="rail" aria-label="推理部件"></div>
+    <section id="training-lane"><div class="lane"><h2>一次训练更新</h2><span>箭头表示数据依赖 · 实际执行按列推进</span></div><div id="slots" class="slots"></div><div id="monitor"></div></section>
+  </div>
+  <section id="parts" aria-label="部件拆解"><div id="pieces"></div></section>
+  <section class="inspector" aria-live="polite">
+    <div class="mechanism" id="mechanism"></div>
+    <div class="explain"><p id="kind"></p><h2 id="picked"></h2><p id="caption"></p><p id="module-context"></p><div id="references"></div></div>
+  </section>
+  <p class="footer-note">裁图、热图和 CTC 路径来自旧归档基线。算子动画解释运算，重启实验成绩另见结果页。</p>
+</div>
+</body>
+</html>

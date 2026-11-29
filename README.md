@@ -2,56 +2,25 @@
 
 [简体中文](README.zh-CN.md) · [Live demo](https://tonygyf.github.io/swanlab-research-workbench/)
 
-An independent community project inspired by [SwanLab](https://github.com/SwanHubX/SwanLab). It turns an experiment snapshot into a bilingual, browsable research workspace.
+The public edition of a configurable research dashboard. The landing page includes the workflow, component previews and links to eight projects. The template page provides SMTR, DarkText and blank workbench previews with downloadable ZIPs.
 
-- **Home** introduces the workspace and links to the demo and example JSON.
-- **Results** compares the baseline and candidate with the dataset, split, and sample count alongside the score.
-- **Activity** shows the recorded run state, queue, and supplied per-run estimates.
-- **Architecture** opens the model stages and highlights the replacement slot.
-- **Methods** puts two predictions of the same input side by side and links back to the slot.
-
-The sign, scores and run history in the demo are synthetic. Workbench snapshots work without SwanLab, Python packages, Node.js, a database, or a build.
+The projects are CPPD, SVTRv2, SMTR, DarkText, SeeRead, Routing OCR, MM24 and STR-KD. Each project opens in native SwanBoard charts. Use the experiment list to inspect a run or add an archived run to the chart. Open the workbench from the sidebar to explore results, the pipeline and method branches. All public demo values, logs, examples and run statuses are synthetic.
 
 ## Run locally
 
-With Python 3, run this in the repository root:
+Run `python3 serve.py` with Python 3.10 or newer and open [the local site](http://127.0.0.1:8080/). Use `python3 -m http.server 8080` for a static-only preview.
 
-```sh
-python3 -m http.server 8080
-```
+1. Start your board with `swanlab watch <your-log-directory> --host 127.0.0.1 --port 5098`.
+2. Copy `config.example.json` to `config.local.json`. Set `backends` to the SwanLab base URLs for the projects you want to connect. Unconfigured projects use demo data.
+3. Use `showcase/content/workspace-svtr.json` as a starting point for your own workspace configuration. Set its local path in `workspaces` for the project. SwanLab supplies the curves and experiment details. The project configuration separately supplies the results, pipeline, and method content.
+4. Run `python3 serve.py`. Use `--config` for a file outside the repository or `--port` to change the port.
 
-Open [localhost:8080](http://localhost:8080). Use the language control in the header to switch between English and Simplified Chinese.
+The server listens on loopback. Backend reads are read-only and chart visibility changes are local to the page.
 
-## Use your own data
+## Build and deploy
 
-1. Copy [data/experiment.json](data/experiment.json) and replace the example values.
-2. Select **Preview a JSON file**. The browser reads the file in memory. **Restore demo** returns to the example. Refreshing also restores the example.
-3. To publish your version, replace `data/experiment.json` in your fork. Add any sample images under `assets/` and use their site-relative paths. A browser-only JSON preview can use images already served by the site.
+Edit `showcase/site.config.json` for navigation, the home flow and Lottie slots. The page and component source is under `showcase/`, `dashboard/`, `smtr/`, `darktext/`, `diagrams/`, and `studies/`. The Python fixtures under `data/` generate the synthetic datasets. Run `python3 build.py` to regenerate the HTML, data, and downloadable templates. GitHub Pages serves the root of `main` and supports a repository subpath.
 
-Use strings or `{"en": "...", "zh": "..."}` for labels. JSON keys stay the same in both languages.
+## License
 
-| Field | Meaning |
-| --- | --- |
-| `title`, `description`, `metric`, `synthetic` | Experiment identity, displayed metric, and whether the data are artificial. |
-| `dataset` | `name`, `split`, and positive integer `samples`. Both scores apply to this split. |
-| `baseline`, `candidate` | Each has a `label` and a percentage `score` from 0 through 100. Use `null` for a pending score. |
-| `activity` | ISO 8601 `updated` timestamp and `runs`. Each run has `title` and `status` (`completed`, `running`, `queued`, `failed)). Optional fields are `seed`, `epoch`, `steps`, and `remainingHours`. |
-| `architecture` | Stages in execution order. Each has an `id`, `name`, `description`, icon `kind` (`image`, `layers`, `match`, `output`), and `components` with their own IDs, names, and descriptions. |
-| `method` | `title`, `description`, `node` and `component` pointing to the replacement slot, and `cases` with `label`, `outcome` (`rescued` or `regressed`), `reference`, optional `image`, and `before`/`after` transcript segments. Each segment has `text` and optional `mark: true`. |
-
-The public site serves a snapshot. Refresh it by updating the JSON from your experiment pipeline. SwanLab stays an optional source of data that you can export and map to this format. A live SwanLab connector is outside this release.
-
-## Publish a fork to GitHub Pages
-
-Choose **Settings → Pages → Deploy from a branch**, then select **main → / (root)**. The included `.nojekyll` publishes the static files directly. Change the repository and license links in `index.html` for your fork.
-
-## Source map
-
-- `index.html` — homepage and workbench frame
-- `src/app.js` — views and interactions
-- `src/model.js` — JSON validation and localized labels
-- `src/copy.js` — English and Simplified Chinese interface text
-- `assets/` — styles and original demo artwork
-- `data/experiment.json` — synthetic demo and copyable data format
-
-[MIT License](LICENSE)
+The workbench code is [MIT licensed](LICENSE). The [SwanLab-Dashboard v0.1.10-beta2](https://github.com/SwanHubX/SwanLab-Dashboard/releases/tag/v0.1.10-beta2) client is Apache-2.0. See [THIRD_PARTY.md](THIRD_PARTY.md) for dependencies and modifications.

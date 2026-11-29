@@ -1,0 +1,148 @@
+{
+  "name": "CPPD",
+  "title": "课程学习与并行解码",
+  "description": "课程学习与并行解码 · 配对课程与统计桥接",
+  "goal": "用同一批合成样本检查配对课程与统计桥接在演示工作流中的接入和指标记录方式。",
+  "tags": [
+    "CPPD",
+    "合成数据",
+    "Demo split"
+  ],
+  "theme": {
+    "accent": "#20756a",
+    "deep": "#18574e",
+    "soft": "#edf2fb",
+    "heroDeep": "#18574e"
+  },
+  "links": {
+    "native": "/charts/?project=cppd&view=curves",
+    "walk": "/diagrams/cppd.html"
+  },
+  "activity": {
+    "format": "phases",
+    "file": "content/activity-cppd.json"
+  },
+  "metrics": [
+    {
+      "label": "原结构基线 · 词准确率",
+      "value": 68.0,
+      "unit": "%",
+      "dataset": "合成演示",
+      "split": "Demo",
+      "samples": 120,
+      "evidence": "由示例生成",
+      "model": "原结构基线"
+    },
+    {
+      "label": "等条件对照 · 词准确率",
+      "value": 69.8,
+      "unit": "%",
+      "dataset": "合成演示",
+      "split": "Demo",
+      "samples": 120,
+      "evidence": "由示例生成",
+      "model": "等条件对照"
+    },
+    {
+      "label": "候选分支 · 词准确率",
+      "value": 71.6,
+      "unit": "%",
+      "dataset": "合成演示",
+      "split": "Demo",
+      "samples": 120,
+      "evidence": "由示例生成",
+      "model": "候选分支"
+    }
+  ],
+  "flow": {
+    "description": "课程学习与并行解码 · 配对课程与统计桥接",
+    "nodes": [
+      {
+        "id": "stage-0",
+        "title": "文字裁片",
+        "input": "输入",
+        "output": "归一化 LR 张量",
+        "figure": "photo",
+        "parts": [
+          "接收输入。",
+          "执行文字裁片，产生归一化 LR 张量。"
+        ]
+      },
+      {
+        "id": "stage-1",
+        "title": "SVTR-Base",
+        "input": "图像张量",
+        "output": "视觉 token",
+        "figure": "hybrid",
+        "parts": [
+          "接收图像张量。",
+          "执行SVTR-Base，产生视觉 token。"
+        ]
+      },
+      {
+        "id": "stage-2",
+        "title": "字符与位置联合建模",
+        "input": "视觉 token",
+        "output": "字符节点与位置查询",
+        "figure": "query",
+        "parts": [
+          "接收视觉 token。",
+          "执行字符与位置联合建模，产生字符节点与位置查询。",
+          "实验分支在此检查配对课程与统计桥接。"
+        ]
+      },
+      {
+        "id": "stage-3",
+        "title": "并行字符预测",
+        "input": "位置查询",
+        "output": "字符边分数",
+        "figure": "logits",
+        "parts": [
+          "接收位置查询。",
+          "执行并行字符预测，产生字符边分数。"
+        ]
+      },
+      {
+        "id": "stage-4",
+        "title": "EOS 截断",
+        "input": "固定长度预测",
+        "output": "文字输出",
+        "figure": "argmax",
+        "parts": [
+          "接收固定长度预测。",
+          "执行EOS 截断，产生文字输出。"
+        ]
+      }
+    ]
+  },
+  "methods": [
+    {
+      "label": "原结构基线",
+      "stage": "stage-2",
+      "status": "合成演示",
+      "detail": "接收视觉 token。 执行字符与位置联合建模，产生字符节点与位置查询。 实验分支在此检查配对课程与统计桥接。"
+    },
+    {
+      "label": "等条件对照",
+      "stage": "stage-2",
+      "status": "合成演示",
+      "detail": "接收视觉 token。 执行字符与位置联合建模，产生字符节点与位置查询。 实验分支在此检查配对课程与统计桥接。"
+    },
+    {
+      "label": "候选分支",
+      "stage": "stage-2",
+      "status": "合成演示",
+      "detail": "配对课程与统计桥接。替换前后沿用同一输入输出定义，结果仅为合成。"
+    }
+  ],
+  "history": [
+    {
+      "label": "公开演示数据说明",
+      "href": "/showcase/content/demo-cppd.txt"
+    },
+    {
+      "label": "合成实验记录",
+      "href": "/charts/?project=cppd&view=curves"
+    }
+  ]
+}

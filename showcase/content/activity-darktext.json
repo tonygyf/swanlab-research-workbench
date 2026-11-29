@@ -1,0 +1,20 @@
+{
+  "phases": [
+    {
+      "title": "合成演示 · 候选分支",
+      "status": "running",
+      "subphase": "示例轮次 12 / 30"
+    },
+    {
+      "title": "合成演示 · 基线",
+      "status": "done",
+      "subphase": "完整演示记录"
+    },
+    {
+      "title": "合成演示 · 方法对照",
+      "status": "queued",
+      "subphase": "示例排队"
+    }
+  ],
+  "note": "运行状态为合成演示"
+}

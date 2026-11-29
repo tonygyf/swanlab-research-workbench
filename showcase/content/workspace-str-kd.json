@@ -1,0 +1,43 @@
+{
+  "name": "STR-KD",
+  "title": "跨分辨率知识蒸馏",
+  "description": "跨分辨率知识蒸馏 · 跨分辨率课程与反向蒸馏",
+  "accent": "#458469",
+  "deep": "#295643",
+  "chips": [
+    "STR-KD",
+    "合成数据",
+    "Demo split"
+  ],
+  "goal": "用同一批合成样本检查跨分辨率课程与反向蒸馏在演示工作流中的接入和指标记录方式。",
+  "flows": [
+    "成对图像",
+    "冻结教师",
+    "课程分配",
+    "CPPD 学生",
+    "词准与 CER"
+  ],
+  "hero": [
+    "词准确率 · 候选分支",
+    "79.65%",
+    "合成演示 · Demo split",
+    "生成值，不代表真实实验。"
+  ],
+  "cards": [
+    [
+      "原结构基线",
+      "76.05%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ],
+    [
+      "等条件对照",
+      "77.85%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ]
+  ],
+  "chain": "/str-kd/",
+  "detail": "/charts/?project=str-kd&view=curves",
+  "history": "/showcase/content/demo-str-kd.txt"
+}

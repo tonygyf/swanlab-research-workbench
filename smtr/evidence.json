@@ -1,0 +1,349 @@
+{
+  "modules": {
+    "scale3": {
+      "stage": "mix",
+      "title": "3×3 局部卷积",
+      "shape": "B × N × C",
+      "purpose": "3×3 局部卷积的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "scale5": {
+      "stage": "mix",
+      "title": "5×5 尺度汇聚",
+      "shape": "B × N × C",
+      "purpose": "5×5 尺度汇聚的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "scale7": {
+      "stage": "mix",
+      "title": "7×7 尺度汇聚",
+      "shape": "B × N × C",
+      "purpose": "7×7 尺度汇聚的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "global": {
+      "stage": "mix",
+      "title": "全图均值",
+      "shape": "B × N × C",
+      "purpose": "全图均值的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "gate": {
+      "stage": "mix",
+      "title": "尺度门",
+      "shape": "B × N × C",
+      "purpose": "尺度门的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "mixnorm": {
+      "stage": "mix",
+      "title": "混合前归一化",
+      "shape": "B × N × C",
+      "purpose": "混合前归一化的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "ffnnorm": {
+      "stage": "mix",
+      "title": "FFN 前归一化",
+      "shape": "B × N × C",
+      "purpose": "FFN 前归一化的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "ffn": {
+      "stage": "mix",
+      "title": "通道 FFN",
+      "shape": "B × N × C",
+      "purpose": "通道 FFN的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "ctxmod": {
+      "stage": "mix",
+      "title": "乘法调制",
+      "shape": "B × N × C",
+      "purpose": "乘法调制的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "promptpos": {
+      "stage": "prompt",
+      "title": "位置向量",
+      "shape": "B × N × C",
+      "purpose": "位置向量的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "queryattn": {
+      "stage": "prompt",
+      "title": "子串查询",
+      "shape": "B × N × C",
+      "purpose": "子串查询的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "prompt_qnorm": {
+      "stage": "prompt",
+      "title": "提示查询端归一化",
+      "shape": "B × N × C",
+      "purpose": "提示查询端归一化的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "prompt_kvnorm": {
+      "stage": "prompt",
+      "title": "提示内容端归一化",
+      "shape": "B × N × C",
+      "purpose": "提示内容端归一化的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "matchattn": {
+      "stage": "match",
+      "title": "图像匹配",
+      "shape": "B × N × C",
+      "purpose": "图像匹配的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "match_qnorm": {
+      "stage": "match",
+      "title": "匹配查询端归一化",
+      "shape": "B × N × C",
+      "purpose": "匹配查询端归一化的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "match_kvnorm": {
+      "stage": "match",
+      "title": "匹配视觉端归一化",
+      "shape": "B × N × C",
+      "purpose": "匹配视觉端归一化的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "headnorm": {
+      "stage": "read",
+      "title": "分类前归一化",
+      "shape": "B × N × C",
+      "purpose": "分类前归一化的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    },
+    "noaug": {
+      "stage": "train",
+      "title": "训练增强",
+      "shape": "B × N × C",
+      "purpose": "训练增强的输入输出位置。",
+      "file": "演示部件说明",
+      "source": "../showcase/content/demo-smtr.txt",
+      "intervention": "合成对照 · 关闭此模块"
+    }
+  },
+  "samples": {
+    "clean": {
+      "target": "RESEARCH WORKBENCH",
+      "pred": "RESEARCH WORKBENCH",
+      "group": "clean",
+      "repeated_window": ""
+    },
+    "lowres": {
+      "target": "RESEARCH WORKBENCH",
+      "pred": "RESEARCN WORKBENCH",
+      "group": "lowres",
+      "repeated_window": ""
+    },
+    "long36": {
+      "target": "PUBLIC RESEARCH WORKBENCH SAMPLE TEXT",
+      "pred": "PUBLIC RESEARCH WORKBENCH SAMPLE TEXT",
+      "group": "long36",
+      "repeated_window": ""
+    },
+    "repeat": {
+      "target": "REPEAT_REPEAT_WINDOW",
+      "pred": "REPEAT_REPEAT_WINDOW",
+      "group": "long36",
+      "repeated_window": "REPEA"
+    },
+    "rescued": {
+      "target": "FOLLOW THE EXPERIMENT CHAIN",
+      "pred": "FOLLOW THE EXPERIMENT CHAIN",
+      "group": "rescued",
+      "repeated_window": ""
+    },
+    "regressed": {
+      "target": "READ THE MATCHED CHARACTER",
+      "pred": "READ THE MATCHED CHARACTER",
+      "group": "regressed",
+      "repeated_window": ""
+    }
+  },
+  "scores": {
+    "control": {
+      "macro": 73.2,
+      "groups": {
+        "clean": {
+          "acc": 73.2,
+          "n": 120
+        },
+        "blur": {
+          "acc": 73.2,
+          "n": 120
+        },
+        "lowres": {
+          "acc": 73.2,
+          "n": 120
+        },
+        "curve": {
+          "acc": 73.2,
+          "n": 120
+        },
+        "long26": {
+          "acc": 73.2,
+          "n": 120
+        },
+        "long36": {
+          "acc": 73.2,
+          "n": 120
+        },
+        "long56": {
+          "acc": 73.2,
+          "n": 120
+        }
+      },
+      "examples": {
+        "clean": "RESEARCH WORKBENCH",
+        "lowres": "RESEARCN WORKBENCH",
+        "long36": "PUBLIC RESEARCH WORKBENCH SAMPLE TEXT",
+        "repeat": "REPEAT_REPEAT_WINDOW",
+        "rescued": "FOLLOW THE EXPERIMENT CHAIN",
+        "regressed": "READ THE MATCHED CHARACTER"
+      }
+    },
+    "scale3": {
+      "macro": 71.5,
+      "groups": {
+        "clean": {
+          "acc": 71.5,
+          "n": 120
+        },
+        "blur": {
+          "acc": 71.5,
+          "n": 120
+        },
+        "lowres": {
+          "acc": 71.5,
+          "n": 120
+        },
+        "curve": {
+          "acc": 71.5,
+          "n": 120
+        },
+        "long26": {
+          "acc": 71.5,
+          "n": 120
+        },
+        "long36": {
+          "acc": 71.5,
+          "n": 120
+        },
+        "long56": {
+          "acc": 71.5,
+          "n": 120
+        }
+      },
+      "examples": {
+        "clean": "RESEARCH WORKBENCH",
+        "lowres": "RESEARCN WORKBENCH",
+        "long36": "PUBLIC RESEARCH WORKBENCH SAMPLE TEXT",
+        "repeat": "REPEAT_REPEAT_WINDOW",
+        "rescued": "FOLLOW THE EXPERIMENT CHAIN",
+        "regressed": "READ THE MATCHED CHARACTER"
+      }
+    },
+    "prompt_kvnorm": {
+      "macro": 72.8,
+      "groups": {
+        "clean": {
+          "acc": 72.8,
+          "n": 120
+        },
+        "blur": {
+          "acc": 72.8,
+          "n": 120
+        },
+        "lowres": {
+          "acc": 72.8,
+          "n": 120
+        },
+        "curve": {
+          "acc": 72.8,
+          "n": 120
+        },
+        "long26": {
+          "acc": 72.8,
+          "n": 120
+        },
+        "long36": {
+          "acc": 72.8,
+          "n": 120
+        },
+        "long56": {
+          "acc": 72.8,
+          "n": 120
+        }
+      },
+      "examples": {
+        "clean": "RESEARCH WORKBENCH",
+        "lowres": "RESEARCN WORKBENCH",
+        "long36": "PUBLIC RESEARCH WORKBENCH SAMPLE TEXT",
+        "repeat": "REPEAT_REPEAT_WINDOW",
+        "rescued": "FOLLOW THE EXPERIMENT CHAIN",
+        "regressed": "READ THE MATCHED CHARACTER"
+      }
+    }
+  },
+  "selected": [
+    "scale3",
+    "prompt_kvnorm"
+  ],
+  "training": {},
+  "shapes": {},
+  "queue": {},
+  "replacements": {
+    "prompt_kvnorm": {
+      "arm": "dyt_prompt_kvnorm",
+      "name": "DyT · 提示内容端替换",
+      "idea": "在提示内容进入匹配前作逐点变换。",
+      "cost": "合成示例 · 保持输入输出张量一致。",
+      "paper": "https://arxiv.org/abs/2503.10622",
+      "code": "https://github.com/jiachenzhu/DyT"
+    }
+  },
+  "heldout": {},
+  "ctc_heldout": {},
+  "ltb_formal": {}
+}

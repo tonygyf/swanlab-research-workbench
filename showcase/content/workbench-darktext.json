@@ -1,0 +1,148 @@
+{
+  "name": "DarkText",
+  "title": "低照度文字检测",
+  "description": "低照度文字检测 · 多尺度融合与轮廓后处理",
+  "goal": "用同一批合成样本检查多尺度融合与轮廓后处理在演示工作流中的接入和指标记录方式。",
+  "tags": [
+    "DarkText",
+    "合成数据",
+    "Demo split"
+  ],
+  "theme": {
+    "accent": "#315d99",
+    "deep": "#224671",
+    "soft": "#edf2fb",
+    "heroDeep": "#224671"
+  },
+  "links": {
+    "native": "/charts/?project=darktext&view=curves",
+    "walk": "/diagrams/modules.html?project=darktext"
+  },
+  "activity": {
+    "format": "phases",
+    "file": "content/activity-darktext.json"
+  },
+  "metrics": [
+    {
+      "label": "原结构基线 · 检测 Hmean",
+      "value": 71.45,
+      "unit": "%",
+      "dataset": "合成演示",
+      "split": "Demo",
+      "samples": 120,
+      "evidence": "由示例生成",
+      "model": "原结构基线"
+    },
+    {
+      "label": "等条件对照 · 检测 Hmean",
+      "value": 73.25,
+      "unit": "%",
+      "dataset": "合成演示",
+      "split": "Demo",
+      "samples": 120,
+      "evidence": "由示例生成",
+      "model": "等条件对照"
+    },
+    {
+      "label": "候选分支 · 检测 Hmean",
+      "value": 75.05,
+      "unit": "%",
+      "dataset": "合成演示",
+      "split": "Demo",
+      "samples": 120,
+      "evidence": "由示例生成",
+      "model": "候选分支"
+    }
+  ],
+  "flow": {
+    "description": "低照度文字检测 · 多尺度融合与轮廓后处理",
+    "nodes": [
+      {
+        "id": "stage-0",
+        "title": "低照度图像",
+        "input": "场景图像",
+        "output": "归一化图像",
+        "figure": "photo",
+        "parts": [
+          "接收场景图像。",
+          "执行低照度图像，产生归一化图像。"
+        ]
+      },
+      {
+        "id": "stage-1",
+        "title": "多尺度骨干",
+        "input": "图像张量",
+        "output": "不同分辨率的特征图",
+        "figure": "scales",
+        "parts": [
+          "接收图像张量。",
+          "执行多尺度骨干，产生不同分辨率的特征图。"
+        ]
+      },
+      {
+        "id": "stage-2",
+        "title": "FPN 与融合",
+        "input": "多尺度特征",
+        "output": "融合特征图",
+        "figure": "fuse",
+        "parts": [
+          "接收多尺度特征。",
+          "执行FPN 与融合，产生融合特征图。",
+          "实验分支在此检查多尺度融合与轮廓后处理。"
+        ]
+      },
+      {
+        "id": "stage-3",
+        "title": "检测与轮廓头",
+        "input": "融合特征",
+        "output": "候选区域与轮廓",
+        "figure": "logits",
+        "parts": [
+          "接收融合特征。",
+          "执行检测与轮廓头，产生候选区域与轮廓。"
+        ]
+      },
+      {
+        "id": "stage-4",
+        "title": "轮廓重建",
+        "input": "候选区域",
+        "output": "文字多边形",
+        "figure": "reshape",
+        "parts": [
+          "接收候选区域。",
+          "执行轮廓重建，产生文字多边形。"
+        ]
+      }
+    ]
+  },
+  "methods": [
+    {
+      "label": "原结构基线",
+      "stage": "stage-2",
+      "status": "合成演示",
+      "detail": "接收多尺度特征。 执行FPN 与融合，产生融合特征图。 实验分支在此检查多尺度融合与轮廓后处理。"
+    },
+    {
+      "label": "等条件对照",
+      "stage": "stage-2",
+      "status": "合成演示",
+      "detail": "接收多尺度特征。 执行FPN 与融合，产生融合特征图。 实验分支在此检查多尺度融合与轮廓后处理。"
+    },
+    {
+      "label": "候选分支",
+      "stage": "stage-2",
+      "status": "合成演示",
+      "detail": "多尺度融合与轮廓后处理。替换前后沿用同一输入输出定义，结果仅为合成。"
+    }
+  ],
+  "history": [
+    {
+      "label": "公开演示数据说明",
+      "href": "/showcase/content/demo-darktext.txt"
+    },
+    {
+      "label": "合成实验记录",
+      "href": "/charts/?project=darktext&view=curves"
+    }
+  ]
+}

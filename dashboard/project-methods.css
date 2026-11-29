@@ -1,0 +1,21 @@
+.hub-methods { max-width: 1220px; margin: auto; padding: clamp(15px, 3vw, 36px); color: #17374b; }
+.hub-methods header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+.hub-methods h1 { font-size: clamp(21px, 3vw, 30px); margin: 0; }
+#method-tabs, #method-chain { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px; }
+#method-tabs { border-radius: 16px; background: #e8edf5; }
+#method-chain { gap: 24px; padding: 24px 12px; background: radial-gradient(#c3d8e5 1px, transparent 1px) 0 0/14px 14px; }
+.hub-methods button { padding: 9px 14px; cursor: pointer; border: 1px solid transparent; border-radius: 10px; background: transparent; color: inherit; }
+.hub-methods button:is(:hover,:focus-visible) { background: white; }
+#method-tabs button[aria-pressed=true], #method-chain button[aria-pressed=true] { background: #e5f4ed; border-color: #a1cdbf; color: #176050; }
+#method-chain button { position: relative; font-weight: 650; }
+#method-chain button:not(:last-child)::after { content: '→'; position: absolute; right: -19px; color: #6393a9; pointer-events: none; }
+#method-detail { padding: 17px 20px; border: 1px solid #c6dce5; border-radius: 14px; background: #f5f9fc; }
+#method-detail h2, #method-detail p { margin: 0; }
+#method-detail p { margin-top: 8px; line-height: 1.6; }
+.hub-methods { font-family: var(--s-font, system-ui); }
+.hub-methods header a { color: var(--s-deep); text-underline-offset: 3px; }
+.method-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+#method-tabs button[aria-pressed=true] { background: var(--s-soft); border-color: var(--s-accent); color: var(--s-deep); }
+#method-chain button { display: grid; justify-items: center; gap: 6px; }
+#method-chain button::before { content: ''; width: 25px; height: 18px; border: 1px solid var(--s-accent); border-radius: 5px; background: linear-gradient(var(--s-soft), #fff); box-shadow: 3px 3px 0 var(--s-soft); }
+#method-chain button:not(:last-child)::after { top: 50%; transform: translateY(-50%); }

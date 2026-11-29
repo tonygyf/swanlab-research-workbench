@@ -1,0 +1,6 @@
+import swanlab
+
+run = swanlab.init(project="demo", experiment_name="baseline", mode="local")
+for step, loss in enumerate([1.08, 0.92, 0.72]):
+    run.log({"train/loss": loss}, step=step)
+run.finish()

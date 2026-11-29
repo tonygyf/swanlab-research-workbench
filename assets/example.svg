@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="104" viewBox="0 0 880 104" role="img" aria-label="Synthetic sign with the text HARBOUR LIGHTHOUSE OPEN UNTIL DUSK">
-  <defs><pattern id="grain" width="9" height="7" patternUnits="userSpaceOnUse"><path d="M0 2h9M2 5h1m4-1h1" stroke="#d3c4a6" stroke-opacity=".23"/></pattern></defs>
-  <rect width="880" height="104" fill="#d2c7ab"/><path d="M8 9h864v86H8z" fill="#e5dcc5" stroke="#b4a589" stroke-width="2"/><path d="M8 9h864v86H8z" fill="url(#grain)"/>
-  <text x="440" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" letter-spacing="3.6" font-size="33" fill="#38362e">HARBOUR LIGHTHOUSE OPEN UNTIL DUSK</text>
-</svg>

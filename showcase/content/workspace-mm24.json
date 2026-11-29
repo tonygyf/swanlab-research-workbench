@@ -1,0 +1,43 @@
+{
+  "name": "MM24",
+  "title": "ExtremeOCR 极端场景",
+  "description": "ExtremeOCR 极端场景 · 强光下的检测与识别分支",
+  "accent": "#a87820",
+  "deep": "#7d5519",
+  "chips": [
+    "MM24",
+    "合成数据",
+    "Demo split"
+  ],
+  "goal": "用同一批合成样本检查强光下的检测与识别分支在演示工作流中的接入和指标记录方式。",
+  "flows": [
+    "原图与眩光诊断",
+    "LRANet++ 检测",
+    "区域采样",
+    "识别头",
+    "端到端结果"
+  ],
+  "hero": [
+    "端到端 Hmean · 候选分支",
+    "78.5%",
+    "合成演示 · Demo split",
+    "生成值，不代表真实实验。"
+  ],
+  "cards": [
+    [
+      "原结构基线",
+      "74.9%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ],
+    [
+      "等条件对照",
+      "76.7%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ]
+  ],
+  "chain": "/diagrams/modules.html?project=mm24",
+  "detail": "/charts/?project=mm24&view=curves",
+  "history": "/showcase/content/demo-mm24.txt"
+}

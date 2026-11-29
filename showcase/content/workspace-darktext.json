@@ -1,0 +1,43 @@
+{
+  "name": "DarkText",
+  "title": "低照度文字检测",
+  "description": "低照度文字检测 · 多尺度融合与轮廓后处理",
+  "accent": "#315d99",
+  "deep": "#224671",
+  "chips": [
+    "DarkText",
+    "合成数据",
+    "Demo split"
+  ],
+  "goal": "用同一批合成样本检查多尺度融合与轮廓后处理在演示工作流中的接入和指标记录方式。",
+  "flows": [
+    "低照度图像",
+    "多尺度骨干",
+    "FPN 与融合",
+    "检测与轮廓头",
+    "轮廓重建"
+  ],
+  "hero": [
+    "检测 Hmean · 候选分支",
+    "75.05%",
+    "合成演示 · Demo split",
+    "生成值，不代表真实实验。"
+  ],
+  "cards": [
+    [
+      "原结构基线",
+      "71.45%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ],
+    [
+      "等条件对照",
+      "73.25%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ]
+  ],
+  "chain": "/diagrams/modules.html?project=darktext",
+  "detail": "/charts/?project=darktext&view=curves",
+  "history": "/showcase/content/demo-darktext.txt"
+}

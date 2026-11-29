@@ -1,0 +1,4 @@
+{
+  "backends": {"svtr": "http://127.0.0.1:5098"},
+  "workspaces": {}
+}

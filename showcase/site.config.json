@@ -1,0 +1,80 @@
+{
+  "site": {
+    "name": "SwanLab 实验中心",
+    "navigation": [{"label": "首页", "href": "/"}, {"label": "站点模板", "href": "/template/"}],
+    "workspace": {"label": "进入实验工作台", "href": "/charts/?project=svtr&view=curves"},
+    "footer": "实验记录 · 模型链路 · 证据追溯"
+  },
+  "theme": {"background": "#080F1A", "surface": "#101B2A", "mint": "#5CE0BD", "blue": "#69A9FF"},
+  "pages": {
+    "/": {"title": "SwanLab 实验中心", "appearance": "swanlab-home", "sections": ["hero", "flow", "cases"]},
+    "/template": {"title": "科研工作台模板 · SwanLab", "layout": "template"},
+    "/template/preview": {"title": "工作台预览 · SwanLab", "layout": "workbench"}
+  },
+  "workbench": {
+    "defaultProfile": "smtr",
+    "hubBase": "",
+    "profiles": {
+      "smtr": {"label": "SMTR · 长文本识别", "file": "content/workbench-smtr.json"},
+      "darktext": {"label": "DarkText · 低照度检测", "file": "content/workbench-darktext.json"},
+      "blank": {"label": "空白项目", "file": "content/workbench-blank.json"}
+    }
+  },
+  "sections": {
+    "hero": {
+      "type": "Hero", "eyebrow": "SwanLab 科研工作台", "title": "研究实验，\n有迹可循。",
+      "description": "从数据和训练出发，记录、比较并复核每一次实验。",
+      "primary": {"label": "进入实验工作台", "href": "/charts/?project=svtr&view=curves"},
+      "secondary": {"label": "使用站点模板", "href": "/template/"},
+      "slot": "hero-main", "illustration": "content/experiment-demo.json"
+    },
+    "flow": {"type": "FlowGraph", "title": "实验链路", "description": "选择节点，查看过程和产出。", "flow": "experiment"},
+    "flow-minimal": {"type": "FlowGraph", "title": "三步实验链路", "description": "从数据版本走到一次可追溯的运行。", "flow": "experiment", "nodes": ["data", "train", "log"]},
+    "features": {"type": "FeatureGrid", "title": "工作台能力", "items": [
+      {"title": "追溯到一次运行", "text": "检查配置、训练过程与结果来源。"},
+      {"title": "沿结构定位变更", "text": "从输入和输出定位被替换的模块。"},
+      {"title": "按同一口径比较", "text": "保留数据集划分和指标定义。"}
+    ]},
+    "metrics": {"type": "ExperimentView", "title": "实验指标", "file": "content/experiment-demo.json"},
+    "code": {"type": "CodeExample", "title": "记录一次实验", "language": "Python", "file": "content/integration.py.txt", "note": "安装 SwanLab 后运行示例，以本地模式记录演示损失。"},
+    "comparison": {"type": "Comparison", "title": "运行对比", "file": "content/experiment-demo.json"},
+    "cases": {"type": "CaseGrid", "title": "项目工作台", "items": [
+      {"title": "SMTR", "text": "展开 FocalSVTR 与子串匹配，检查候选替换位置。", "href": "/charts/?project=smtr&view=curves", "tag": "场景文本识别"},
+      {"title": "DarkText", "text": "沿多尺度特征与轮廓重建追溯低照度检测结果。", "href": "/charts/?project=darktext&view=curves", "tag": "低照度文本检测"},
+      {"title": "SVTRv2", "text": "浏览 TextZoom 实验、CTC 链路和原生记录。", "href": "/charts/?project=svtr&view=curves", "tag": "低清识别"},
+      {"title": "CPPD", "text": "查看课程学习与并行解码的训练曲线。", "href": "/charts/?project=cppd&view=curves", "tag": "课程学习"},
+      {"title": "SeeRead", "text": "查看检测和识别的实验记录。", "href": "/charts/?project=seeread&view=curves", "tag": "检测与识别"},
+      {"title": "Routing OCR", "text": "查看退化路由的比较记录。", "href": "/charts/?project=routing&view=curves", "tag": "退化路由"},
+      {"title": "MM24", "text": "查看 ExtremeOCR 项目实验。", "href": "/charts/?project=mm24&view=curves", "tag": "极端场景 OCR"},
+      {"title": "STR-KD", "text": "查看跨分辨率蒸馏实验。", "href": "/charts/?project=str-kd&view=curves", "tag": "跨分辨率蒸馏"}
+    ]}
+  },
+  "flows": {
+    "experiment": {
+      "nodes": [
+        {"id":"data","label":"数据","icon":"data","slot":"flow-node-data","description":"记录样本来源、版本与划分，给不同运行明确的输入口径。","input":"原始样本与标注","output":"版本化的数据集与 split"},
+        {"id":"train","label":"训练","icon":"train","slot":"flow-node-train","description":"用固定的数据与配置启动训练，跟踪逐步更新的模型状态。","input":"样本批次、模型与配置","output":"运行 ID、训练状态与权重"},
+        {"id":"log","label":"记录","icon":"log","slot":"flow-node-log","description":"把指标、配置和运行上下文记到同一个实验下。","input":"训练指标和运行上下文","output":"带步数的 SwanLab 记录"},
+        {"id":"visualize","label":"可视化","icon":"visualize","slot":"flow-node-visualize","description":"按 epoch 或 step 阅读曲线，从异常变化回到对应运行。","input":"带横轴口径的指标序列","output":"训练曲线与运行摘要"},
+        {"id":"compare","label":"对比","icon":"compare","slot":"flow-node-compare","description":"用相同的数据划分、指标和选型口径对齐运行。","input":"基线、候选和比较口径","output":"对比表与可追溯的差异"},
+        {"id":"collaborate","label":"协作","icon":"collaborate","slot":"flow-node-collaborate","description":"把证据链接和结论交给同一权限范围内的同事复核。","input":"实验结果、运行或报告链接","output":"可分享的证据引用"}
+      ],
+      "edges": [
+        {"from":"data","to":"train"},{"from":"train","to":"log"},{"from":"log","to":"visualize"},
+        {"from":"visualize","to":"compare"},{"from":"compare","to":"collaborate"}
+      ]
+    }
+  },
+  "motion": {
+    "fps":30,"transparent":true,"loop":false,"palette":["#69A9FF","#5CE0BD","#7289A5","#E7EFFA"],
+    "slots": {
+      "hero-main":{"location":"Hero 主视觉","width":960,"height":540,"seconds":4,"trigger":"visible","src":"","direction":"运行卡收到记录，曲线成形，两条曲线落入同一对比区。","fallback":"运行卡与双曲线静态构图"},
+      "flow-node-data":{"location":"FlowNode 数据详情","width":320,"height":320,"seconds":2,"trigger":"select","src":"","direction":"样本汇入数据集，显出划分边界。","fallback":"数据集与分组图标"},
+      "flow-node-train":{"location":"FlowNode 训练详情","width":320,"height":320,"seconds":2.5,"trigger":"select","src":"","direction":"批次进入训练块，推进三个训练步。","fallback":"训练步进图标"},
+      "flow-node-log":{"location":"FlowNode 记录详情","width":320,"height":320,"seconds":2,"trigger":"select","src":"","direction":"两条指标事件依次写入同一个运行。","fallback":"带记录的运行卡图标"},
+      "flow-node-visualize":{"location":"FlowNode 可视化详情","width":320,"height":320,"seconds":2.5,"trigger":"select","src":"","direction":"坐标轴保持固定，数据点依次成线。","fallback":"坐标轴与曲线图标"},
+      "flow-node-compare":{"location":"FlowNode 对比详情","width":320,"height":320,"seconds":2.5,"trigger":"select","src":"","direction":"两个运行对齐同一横轴，高亮同一步数据。","fallback":"同轴双曲线图标"},
+      "flow-node-collaborate":{"location":"FlowNode 协作详情","width":320,"height":320,"seconds":2,"trigger":"select","src":"","direction":"报告卡生成可分享的引用并进入复核状态。","fallback":"报告与链接图标"}
+    }
+  }
+}

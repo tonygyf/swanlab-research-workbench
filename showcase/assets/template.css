@@ -1,0 +1,33 @@
+:root.research-template { color-scheme: light; color: #172b44; background: #f3f5f9; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; }
+.research-template main, .research-template .footer-inner { width: min(1320px, calc(100% - 3rem)); }
+.research-template .footer-inner a:hover { color: #1d569c; }
+.research-template .action { min-height: 44px; border-radius: 9px; }
+.research-template .action.primary { background: #315d99; color: #fff; }
+.research-template .action.primary:hover { background: #254d81; }
+.research-template .action.secondary { background: #fff; color: #315070; border-color: #d7e2ec; }
+.research-template .action.secondary:hover { border-color: #758eae; }
+.research-template .template-intro { padding: 1.65rem 0 1.2rem; }
+.research-template .template-intro h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+.research-template .template-intro > p, .research-template .section-heading p, .research-template .card p, .research-template .facts dt { color: #506581; }
+.workbench-template { margin-bottom: 1.6rem; }
+.workbench-toolbar, .workbench-actions { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
+.workbench-toolbar { justify-content: space-between; margin-bottom: .62rem; }
+.workbench-presets { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid #dee5ee; border-radius: 13px; background: #e9edf3; }
+.workbench-presets button { padding: .4rem .72rem; min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: #475b72; font-size: .93rem; font-weight: 650; }
+.workbench-presets button[aria-pressed="true"] { background: white; color: #224671; box-shadow: 0 1px 4px #22344719; }
+.workbench-frame { display: block; width: 100%; height: min(730px, 77dvh); min-height: 535px; border: 1px solid #dbe4ee; border-radius: 13px; background: white; }
+.research-template .card, .research-template .spec { border-color: #dbe4ee; background: #fff; }
+.research-template .directory-tree { color: #315070; }
+.research-template .spec summary code, .research-template .spec summary span, .research-template .facts dd { color: #315070; }
+.template-reference { margin: 0 0 1.4rem; padding: .65rem .85rem; border: 1px solid #dbe4ee; border-radius: 12px; background: #fff; }
+.template-reference > summary { cursor: pointer; color: #315070; font-weight: 680; padding: .45rem 0; }
+.template-reference > section { margin: .85rem 0 1.1rem; }
+.research-template #foot { border-color: #dbe4ee; }
+.research-template .footer-inner { color: #506581; }
+.research-template :focus-visible { outline-color: #315d99; }
+@media (max-width: 680px) {
+  .research-template main, .research-template .footer-inner { width: calc(100% - 1.5rem); }
+  .research-template .template-intro { padding: .9rem 0 .85rem; }
+  .workbench-frame { height: 75dvh; }
+  .workbench-presets button { padding: .3rem .44rem; font-size: .8rem; }
+}

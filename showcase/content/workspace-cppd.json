@@ -1,0 +1,43 @@
+{
+  "name": "CPPD",
+  "title": "课程学习与并行解码",
+  "description": "课程学习与并行解码 · 配对课程与统计桥接",
+  "accent": "#20756a",
+  "deep": "#18574e",
+  "chips": [
+    "CPPD",
+    "合成数据",
+    "Demo split"
+  ],
+  "goal": "用同一批合成样本检查配对课程与统计桥接在演示工作流中的接入和指标记录方式。",
+  "flows": [
+    "文字裁片",
+    "SVTR-Base",
+    "字符与位置联合建模",
+    "并行字符预测",
+    "EOS 截断"
+  ],
+  "hero": [
+    "词准确率 · 候选分支",
+    "71.6%",
+    "合成演示 · Demo split",
+    "生成值，不代表真实实验。"
+  ],
+  "cards": [
+    [
+      "原结构基线",
+      "68%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ],
+    [
+      "等条件对照",
+      "69.8%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ]
+  ],
+  "chain": "/diagrams/cppd.html",
+  "detail": "/cppd/",
+  "history": "/showcase/content/demo-cppd.txt"
+}

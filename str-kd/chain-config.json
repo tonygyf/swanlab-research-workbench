@@ -1,0 +1,2174 @@
+{
+  "project": "str-kd",
+  "title": "从低清图像到文字",
+  "subtitle": "同一套CPPD识别结构，改变的是训练约束：配对HR教师、字符KD与共享学生质量课程。",
+  "inferenceNote": "推理结构未替换；绿色徽标定位训练改动，虚线不是推理特征流。",
+  "trainingNote": "独立训练视图 · 改动为绿，训练配方为橙；HR教师预测离线缓存。",
+  "changedNode": "cppd",
+  "trainingChangedNode": "loss",
+  "mainChain": [
+    {
+      "id": "image",
+      "name": "低清图像",
+      "sub": "BGR · 32×100",
+      "icon": "photo",
+      "status": "base",
+      "sampleImage": "lr",
+      "details": {},
+      "macro": "image"
+    },
+    {
+      "id": "stem",
+      "name": "卷积入口",
+      "sub": "图像 → 特征网格",
+      "icon": "conv",
+      "status": "base",
+      "details": {},
+      "macro": "layers"
+    },
+    {
+      "id": "mix",
+      "name": "SVTR v1",
+      "sub": "局部笔画与全局关系",
+      "icon": "hybrid",
+      "status": "base",
+      "details": {},
+      "macro": "mixer"
+    },
+    {
+      "id": "cppd",
+      "name": "CPPD",
+      "sub": "位置查询读取视觉内容",
+      "icon": "query",
+      "status": "base",
+      "details": {},
+      "baseline": {
+        "sub": "同一CPPD结构 · 仅真值监督"
+      },
+      "macro": "queries"
+    },
+    {
+      "id": "prob",
+      "name": "并行读字",
+      "sub": "26位置分类 · EOS结束",
+      "icon": "logits",
+      "status": "base",
+      "details": {},
+      "macro": "slots"
+    },
+    {
+      "id": "text",
+      "name": "识别结果",
+      "sub": "保留重复字符",
+      "icon": "argmax",
+      "status": "base",
+      "sampleOutput": true,
+      "details": {},
+      "macro": "word"
+    }
+  ],
+  "focus": {
+    "image": {
+      "title": "读取真实低清图像",
+      "sequence": [
+        {
+          "id": "img-0",
+          "name": "固定样本ID",
+          "sub": "同一训练/开发/测试划分",
+          "icon": "target",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "img-1",
+          "name": "LMDB图像字节",
+          "sub": "原始数据只读",
+          "icon": "photo",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "img-2",
+          "name": "BGR解码",
+          "sub": "OpenCV彩色读取",
+          "icon": "resize",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "img-3",
+          "name": "真实LR",
+          "sub": "不是由HR临时合成",
+          "icon": "photo",
+          "status": "base",
+          "details": {}
+        }
+      ],
+      "support": [],
+      "note": "HR/LR配对关系来自TextZoom；主路输入始终为真实LR。"
+    },
+    "resize": {
+      "title": "官方CPPD输入约定",
+      "sequence": [
+        {
+          "id": "rs-0",
+          "name": "BGR像素",
+          "sub": "三个通道",
+          "icon": "photo",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "rs-1",
+          "name": "线性缩放",
+          "sub": "固定32×100，不补边",
+          "icon": "resize",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "rs-2",
+          "name": "CHW排列",
+          "sub": "3×32×100",
+          "icon": "reshape",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "rs-3",
+          "name": "归一化",
+          "sub": "像素映射至[−1,1]",
+          "icon": "norm",
+          "status": "base",
+          "details": {}
+        }
+      ],
+      "support": [],
+      "note": "所有组使用相同预处理；没有随机图像增强、多尺度分辨率或分桶。"
+    },
+    "stem": {
+      "title": "SVTRNet卷积入口",
+      "sequence": [
+        {
+          "id": "stem-0",
+          "name": "输入图像",
+          "sub": "3×32×100",
+          "icon": "photo",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "stem-1",
+          "name": "卷积嵌入",
+          "sub": "官方Conv PatchEmbed",
+          "icon": "conv",
+          "status": "base",
+          "animation": "local",
+          "details": {}
+        },
+        {
+          "id": "stem-2",
+          "name": "特征网格",
+          "sub": "保留二维邻域",
+          "icon": "reshape",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "stem-3",
+          "name": "视觉token",
+          "sub": "进入SVTR阶段",
+          "icon": "query",
+          "status": "base",
+          "details": {}
+        }
+      ],
+      "support": [],
+      "note": "使用官方SVTR v1编码器，入口结构和预训练初始化未替换。"
+    },
+    "mix": {
+      "title": "SVTR v1视觉编码",
+      "sequence": [
+        {
+          "id": "mix-0",
+          "name": "第一阶段",
+          "sub": "通道128 · 6个块",
+          "icon": "local",
+          "status": "base",
+          "animation": "local",
+          "details": {}
+        },
+        {
+          "id": "mix-1",
+          "name": "第二阶段",
+          "sub": "通道256 · 6个块",
+          "icon": "hybrid",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "mix-2",
+          "name": "第三阶段",
+          "sub": "通道384 · 4个块",
+          "icon": "attention",
+          "status": "base",
+          "animation": "attention",
+          "details": {}
+        },
+        {
+          "id": "mix-3",
+          "name": "视觉序列",
+          "sub": "50 tokens × 384",
+          "icon": "reshape",
+          "status": "base",
+          "details": {}
+        }
+      ],
+      "support": [
+        {
+          "id": "mix-norm",
+          "name": "LayerNorm",
+          "sub": "官方归一化保留",
+          "icon": "norm",
+          "status": "base",
+          "dependsOn": [
+            "mix-0",
+            "mix-1",
+            "mix-2"
+          ],
+          "details": {}
+        },
+        {
+          "id": "mix-ffn",
+          "name": "FFN与残差",
+          "sub": "官方块结构保留",
+          "icon": "ffn",
+          "status": "base",
+          "dependsOn": [
+            "mix-0",
+            "mix-1",
+            "mix-2"
+          ],
+          "details": {}
+        }
+      ],
+      "note": "编码器未改；未将其他实验的特征蒸馏、投影或新增Neck画进当前方法。"
+    },
+    "cppd": {
+      "title": "CPPD · 结构未改，训练约束改变",
+      "sequence": [
+        {
+          "id": "cppd-features",
+          "name": "视觉＋位置嵌入",
+          "sub": "50个视觉token",
+          "icon": "reshape",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "cppd-nodes",
+          "name": "节点解码",
+          "sub": "视觉与位置查询更新",
+          "icon": "query",
+          "status": "base",
+          "animation": "attention",
+          "details": {}
+        },
+        {
+          "id": "cppd-edge",
+          "name": "边注意力",
+          "sub": "位置查询读取视觉内容",
+          "icon": "attention",
+          "status": "base",
+          "animation": "attention",
+          "details": {}
+        },
+        {
+          "id": "cppd-classifier",
+          "name": "字符分类",
+          "sub": "26×37 logits",
+          "icon": "logits",
+          "status": "base",
+          "animation": "sequence",
+          "details": {}
+        }
+      ],
+      "support": [
+        {
+          "id": "gt-supervision",
+          "name": "完整真值监督",
+          "sub": "字符CE＋计数CE＋占用BCE",
+          "icon": "loss",
+          "status": "base",
+          "loadBearing": true,
+          "dependsOn": [
+            "cppd-nodes",
+            "cppd-classifier"
+          ],
+          "details": {}
+        },
+        {
+          "id": "hr-teacher",
+          "name": "固定HR教师＋KL",
+          "sub": "eval / no_grad · 置信度加权",
+          "icon": "query",
+          "status": "changed",
+          "loadBearing": true,
+          "dependsOn": [
+            "cppd-classifier"
+          ],
+          "sampleImage": "hr",
+          "details": {},
+          "baseline": {
+            "name": "未启用此支路",
+            "sub": "LR-only没有此分支",
+            "enabled": false
+          }
+        },
+        {
+          "id": "quality-course",
+          "name": "共享学生质量课程",
+          "sub": "LR → MR → HR · 每段10轮",
+          "icon": "course",
+          "status": "changed",
+          "loadBearing": true,
+          "dependsOn": [
+            "cppd-features",
+            "cppd-classifier"
+          ],
+          "details": {},
+          "baseline": {
+            "name": "未启用此支路",
+            "sub": "LR-only没有此分支",
+            "enabled": false
+          }
+        }
+      ],
+      "note": "第一行是CPPD内部计算。下方均为训练约束/梯度关联；HR教师不接入推理前向。承重为候选，尚未做逐项拆除消融。",
+      "baselineNote": "同一CPPD结构；保留完整真值监督。基线没有HR教师、字符KL或辅助质量前向。",
+      "defaultCard": "hr-teacher"
+    },
+    "prob": {
+      "title": "并行字符分类，非CTC",
+      "sequence": [
+        {
+          "id": "p-0",
+          "name": "字符logits",
+          "sub": "26个位置，各37类",
+          "icon": "logits",
+          "status": "base",
+          "animation": "sequence",
+          "details": {}
+        },
+        {
+          "id": "p-1",
+          "name": "Softmax",
+          "sub": "逐位置字符分布",
+          "icon": "logits",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "p-2",
+          "name": "Argmax",
+          "sub": "每个位置选概率最高类",
+          "icon": "argmax",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "p-3",
+          "name": "EOS位置",
+          "sub": "首个结束符决定长度",
+          "icon": "query",
+          "status": "base",
+          "details": {}
+        }
+      ],
+      "support": [],
+      "note": "37类=数字、小写字母及EOS；没有CTC blank对齐或重复字符折叠。"
+    },
+    "text": {
+      "title": "输出与评分",
+      "sequence": [
+        {
+          "id": "out-0",
+          "name": "并行预测",
+          "sub": "读取每个位置",
+          "icon": "logits",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "out-1",
+          "name": "EOS截断",
+          "sub": "结束符之后不输出",
+          "icon": "query",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "out-2",
+          "name": "保留重复字符",
+          "sub": "例如 book 中两个o",
+          "icon": "argmax",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "out-3",
+          "name": "评分规范化",
+          "sub": "小写＋字母数字",
+          "icon": "target",
+          "status": "base",
+          "details": {}
+        }
+      ],
+      "support": [],
+      "note": "图片与标注均为真实记录。显示的评分文本经过相同规范化；不把标点差异算作另一个词表的结果。"
+    },
+    "dataset": {
+      "title": "固定TextZoom配对与划分",
+      "sequence": [
+        {
+          "id": "ds-0",
+          "name": "训练集",
+          "sub": "16522个固定ID",
+          "icon": "target",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "ds-1",
+          "name": "开发集",
+          "sub": "837图，只用于选方法",
+          "icon": "photo",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "ds-2",
+          "name": "配对HR/LR",
+          "sub": "标签共享，原始数据只读",
+          "icon": "query",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "ds-3",
+          "name": "完整测试集",
+          "sub": "4373图，不用于课程调参",
+          "icon": "target",
+          "status": "base",
+          "details": {}
+        }
+      ],
+      "support": [],
+      "note": "沿用原划分与8个训练排除；规范化后空标签仍保留，训练使用EOS-only目标。"
+    },
+    "prepare": {
+      "title": "固定输入协议",
+      "sequence": [
+        {
+          "id": "prep-0",
+          "name": "读取真实图像",
+          "sub": "配对HR/LR均可读",
+          "icon": "photo",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "prep-1",
+          "name": "BGR线性缩放",
+          "sub": "统一32×100",
+          "icon": "resize",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "prep-2",
+          "name": "CHW与归一化",
+          "sub": "[−1,1]",
+          "icon": "norm",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "prep-3",
+          "name": "固定批量",
+          "sub": "batch128，保留末批",
+          "icon": "reshape",
+          "status": "base",
+          "details": {}
+        }
+      ],
+      "support": [],
+      "note": "无随机增强、不分桶；质量辅助是训练输入支路，不是新增推理超分辨率模块。"
+    },
+    "student": {
+      "title": "共享学生参数的两次前向",
+      "sequence": [
+        {
+          "id": "st-0",
+          "name": "真实LR主路",
+          "sub": "每轮始终保留",
+          "icon": "photo",
+          "status": "base",
+          "baseline": {
+            "sub": "同一真实LR输入"
+          },
+          "details": {}
+        },
+        {
+          "id": "st-1",
+          "name": "同一组学生参数",
+          "sub": "不是两个独立学生",
+          "icon": "query",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "st-2",
+          "name": "按分支分别前向",
+          "sub": "真实LR及当期辅助图",
+          "icon": "hybrid",
+          "status": "base",
+          "baseline": {
+            "name": "仅LR学生前向",
+            "sub": "无辅助质量输入"
+          },
+          "details": {}
+        },
+        {
+          "id": "st-3",
+          "name": "两份完整监督",
+          "sub": "主路0.5＋辅助0.5",
+          "icon": "loss",
+          "status": "base",
+          "baseline": {
+            "name": "完整LR监督",
+            "sub": "监督权重1.0"
+          },
+          "details": {}
+        }
+      ],
+      "support": [
+        {
+          "id": "student-aux",
+          "name": "辅助质量输入",
+          "sub": "前10轮LR，中10轮MR，后10轮HR",
+          "icon": "course",
+          "status": "changed",
+          "loadBearing": true,
+          "dependsOn": [
+            "st-2"
+          ],
+          "details": {},
+          "baseline": {
+            "name": "未启用此支路",
+            "sub": "LR-only没有此分支",
+            "enabled": false
+          }
+        }
+      ],
+      "note": "第三张卡表示分别调用同一模型，不拼接或融合两个分支的特征。固定教师预测离线缓存，不在这两次学生前向中。",
+      "baselineNote": "基线只有真实LR的一次有效监督前向；没有质量辅助分支。"
+    },
+    "loss": {
+      "title": "新增KD支路与联合目标",
+      "sequence": [
+        {
+          "id": "kd-logprob",
+          "name": "学生log_softmax",
+          "sub": "从原始logits计算",
+          "icon": "logits",
+          "status": "changed",
+          "animation": "sequence",
+          "details": {},
+          "baseline": {
+            "name": "无额外KD支路",
+            "sub": "完整真值监督保留",
+            "enabled": false
+          }
+        },
+        {
+          "id": "kd-position",
+          "name": "字符／EOS KL",
+          "sub": "仅有效字符及EOS位置",
+          "icon": "query",
+          "status": "changed",
+          "details": {},
+          "baseline": {
+            "name": "无额外KD支路",
+            "sub": "完整真值监督保留",
+            "enabled": false
+          }
+        },
+        {
+          "id": "kd-weight",
+          "name": "置信度加权",
+          "sub": "教师序列几何平均置信度",
+          "icon": "gate",
+          "status": "changed",
+          "details": {},
+          "baseline": {
+            "name": "无额外KD支路",
+            "sub": "完整真值监督保留",
+            "enabled": false
+          }
+        },
+        {
+          "id": "kd-total",
+          "name": "联合目标",
+          "sub": "0.5主监督＋0.5辅助监督＋λKD",
+          "icon": "loss",
+          "status": "changed",
+          "details": {},
+          "baseline": {
+            "name": "无额外KD支路",
+            "sub": "完整真值监督保留",
+            "enabled": false
+          }
+        }
+      ],
+      "support": [
+        {
+          "id": "loss-gt",
+          "name": "保留真值监督",
+          "sub": "官方完整CPPDLoss",
+          "icon": "loss",
+          "status": "base",
+          "loadBearing": true,
+          "dependsOn": [
+            "kd-total"
+          ],
+          "details": {}
+        },
+        {
+          "id": "loss-teacher",
+          "name": "冻结HR目标",
+          "sub": "配对HR概率缓存；不回传教师",
+          "icon": "query",
+          "status": "changed",
+          "loadBearing": true,
+          "dependsOn": [
+            "kd-position",
+            "kd-weight"
+          ],
+          "details": {},
+          "baseline": {
+            "name": "未启用此支路",
+            "sub": "LR-only没有此分支",
+            "enabled": false
+          }
+        },
+        {
+          "id": "loss-schedule",
+          "name": "课程与KD权重",
+          "sub": "质量3阶段；KD首轮线性至1",
+          "icon": "course",
+          "status": "changed",
+          "loadBearing": true,
+          "dependsOn": [
+            "kd-total"
+          ],
+          "details": {},
+          "baseline": {
+            "name": "未启用此支路",
+            "sub": "LR-only没有此分支",
+            "enabled": false
+          }
+        }
+      ],
+      "note": "这是新增KD支路：原有真值监督完整保留，没有将CE替换为KL。当前Reverse-KD不使用5/10/10/5调度或梯度范数限制。",
+      "baseline": {
+        "title": "基线完整CPPD监督",
+        "sequence": [
+          {
+            "id": "base-loss-0",
+            "name": "字符logits",
+            "sub": "学生训练路径输出",
+            "icon": "logits",
+            "status": "base",
+            "details": {}
+          },
+          {
+            "id": "base-loss-1",
+            "name": "标签平滑交叉熵",
+            "sub": "与真实字符标签比较",
+            "icon": "loss",
+            "status": "base",
+            "details": {}
+          },
+          {
+            "id": "base-loss-2",
+            "name": "有效位置均值",
+            "sub": "忽略pad=100",
+            "icon": "norm",
+            "status": "base",
+            "details": {}
+          },
+          {
+            "id": "base-loss-3",
+            "name": "加上结构监督",
+            "sub": "计数CE＋位置占用BCE",
+            "icon": "loss",
+            "status": "base",
+            "details": {}
+          }
+        ],
+        "support": [],
+        "note": "完整真值监督权重为1；没有HR KL、辅助课程或新增梯度控制。",
+        "defaultCard": "base-loss-3"
+      }
+    },
+    "backward": {
+      "title": "常规反向与裁剪",
+      "sequence": [
+        {
+          "id": "bw-0",
+          "name": "联合损失",
+          "sub": "监督＋当前启用的KD",
+          "icon": "loss",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "bw-1",
+          "name": "学生反向传播",
+          "sub": "只更新学生参数",
+          "icon": "gradient",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "bw-2",
+          "name": "全局梯度裁剪",
+          "sub": "最大范数5",
+          "icon": "clip",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "bw-3",
+          "name": "准备更新",
+          "sub": "没有范数比限制或冲突投影",
+          "icon": "gradient",
+          "status": "base",
+          "details": {}
+        }
+      ],
+      "support": [],
+      "note": "当前Reverse-KD采用常规loss.backward。Progressive-Cap是另一个首筛组，不能混画到当前方法。"
+    },
+    "optimizer": {
+      "title": "所有组共用优化配方",
+      "sequence": [
+        {
+          "id": "op-0",
+          "name": "AdamW",
+          "sub": "β=(0.9,0.99)，wd=0.05",
+          "icon": "optimizer",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "op-1",
+          "name": "基础学习率",
+          "sub": "1e−4",
+          "icon": "cosine",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "op-2",
+          "name": "Cosine调度",
+          "sub": "3900次更新",
+          "icon": "cosine",
+          "status": "base",
+          "details": {}
+        },
+        {
+          "id": "op-3",
+          "name": "固定Last",
+          "sub": "30轮，batch128，BF16",
+          "icon": "target",
+          "status": "base",
+          "details": {}
+        }
+      ],
+      "support": [],
+      "note": "初始预训练权重与优化配方一致。没有额外学习率预热；KD的首轮线性启用不等于学习率预热。"
+    }
+  },
+  "replacements": {
+    "cppd": {
+      "to": "推理结构不变；训练加入HR KD与质量辅助",
+      "status": "三种子已评测；大幅领先未证实"
+    },
+    "hr-teacher": {
+      "to": "无HR教师 → 固定HR教师字符KD",
+      "status": "已接入 · 组合三种子已评测；独立承重待验证"
+    },
+    "gt-supervision": {
+      "to": "保留官方完整CPPDLoss",
+      "status": "结构保留；独立承重待验证"
+    },
+    "quality-course": {
+      "to": "单LR监督 → 共享学生质量辅助",
+      "status": "已接入 · 组合三种子已评测；独立承重待验证"
+    },
+    "loss": {
+      "to": "完整监督＋置信度加权字符KD",
+      "status": "组合已评测，逐项机制待验证"
+    },
+    "student": {
+      "to": "同一学生分别处理主LR与当期辅助图",
+      "status": "已改；不是双模型或特征融合"
+    },
+    "student-aux": {
+      "to": "持续真实LR主路＋LR/MR/HR辅助",
+      "status": "已接入 · 组合三种子已评测；独立承重待验证"
+    },
+    "loss-schedule": {
+      "to": "持续真实LR主路＋LR/MR/HR辅助",
+      "status": "已接入 · 组合三种子已评测；独立承重待验证"
+    },
+    "loss-teacher": {
+      "to": "官方CPPD看配对HR，离线缓存字符分布",
+      "status": "已接入 · 组合三种子已评测；独立承重待验证"
+    },
+    "loss-gt": {
+      "to": "保留官方完整CPPDLoss",
+      "status": "结构保留；独立承重待验证"
+    },
+    "kd-logprob": {
+      "to": "新增KD计算；原有真值监督保留",
+      "status": "已实现；组合三种子已评测"
+    },
+    "kd-position": {
+      "to": "新增KD计算；原有真值监督保留",
+      "status": "已实现；组合三种子已评测"
+    },
+    "kd-weight": {
+      "to": "新增KD计算；原有真值监督保留",
+      "status": "已实现；组合三种子已评测"
+    },
+    "kd-total": {
+      "to": "新增KD计算；原有真值监督保留",
+      "status": "已实现；组合三种子已评测"
+    }
+  },
+  "trainingChain": [
+    {
+      "id": "dataset",
+      "name": "配对数据",
+      "sub": "16522训练 / 837开发",
+      "icon": "target",
+      "status": "base",
+      "sampleImage": "lr",
+      "details": {},
+      "macro": "image"
+    },
+    {
+      "id": "prepare",
+      "name": "固定预处理",
+      "sub": "无随机增强 · 不分桶",
+      "icon": "resize",
+      "status": "base",
+      "tone": "train",
+      "details": {},
+      "macro": "operator"
+    },
+    {
+      "id": "student",
+      "name": "学生前向",
+      "sub": "LR主路＋共享参数辅助路",
+      "icon": "hybrid",
+      "status": "changed",
+      "details": {},
+      "changed": true,
+      "baseline": {
+        "name": "单LR前向",
+        "sub": "不启用教师或辅助质量分支"
+      },
+      "compareName": "LR＋辅助质量前向",
+      "macro": "mixer"
+    },
+    {
+      "id": "loss",
+      "name": "联合损失",
+      "sub": "完整监督＋HR字符KL",
+      "icon": "loss",
+      "status": "changed",
+      "details": {},
+      "changed": true,
+      "baseline": {
+        "name": "完整CPPD监督",
+        "sub": "不启用教师或辅助质量分支"
+      },
+      "compareName": "监督＋HR字符KL",
+      "macro": "operator"
+    },
+    {
+      "id": "backward",
+      "name": "反向传播",
+      "sub": "全局梯度裁剪 5",
+      "icon": "gradient",
+      "status": "base",
+      "tone": "train",
+      "details": {},
+      "macro": "operator"
+    },
+    {
+      "id": "optimizer",
+      "name": "AdamW / Cosine",
+      "sub": "lr 1e−4 · 3900步",
+      "icon": "optimizer",
+      "status": "base",
+      "tone": "train",
+      "details": {},
+      "macro": "operator"
+    }
+  ],
+  "icons": {
+    "optimizer": [
+      {
+        "tag": "rect",
+        "attrs": {
+          "x": 6,
+          "y": 17,
+          "width": 26,
+          "height": 23,
+          "rx": 2
+        }
+      },
+      {
+        "tag": "text",
+        "attrs": {
+          "x": 19,
+          "y": 33
+        },
+        "text": "θₜ"
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M36 29H74m-5-4 5 4-5 4"
+        }
+      },
+      {
+        "tag": "text",
+        "attrs": {
+          "x": 55,
+          "y": 14
+        },
+        "text": "−ηg"
+      },
+      {
+        "tag": "rect",
+        "attrs": {
+          "x": 78,
+          "y": 17,
+          "width": 29,
+          "height": 23,
+          "rx": 2,
+          "class": "lit"
+        }
+      },
+      {
+        "tag": "text",
+        "attrs": {
+          "x": 92,
+          "y": 33
+        },
+        "text": "θₜ₊₁"
+      }
+    ],
+    "cosine": [
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M11 8V43H104"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M14 12C46 12 64 40 100 40",
+          "class": "curve"
+        }
+      },
+      {
+        "tag": "text",
+        "attrs": {
+          "x": 7,
+          "y": 13
+        },
+        "text": "η"
+      },
+      {
+        "tag": "text",
+        "attrs": {
+          "x": 66,
+          "y": 53
+        },
+        "text": "0 → 3900"
+      }
+    ],
+    "clip": [
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M9 41H103M70 9V43",
+          "stroke-dasharray": "3 3"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M13 36L90 12",
+          "class": "wire"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M13 36L68 19H101",
+          "class": "curve"
+        }
+      },
+      {
+        "tag": "text",
+        "attrs": {
+          "x": 54,
+          "y": 52
+        },
+        "text": "∥g∥ ≤ 5"
+      }
+    ]
+  },
+  "componentDetails": {
+    "img-0": {
+      "explain": "同一训练/开发/测试划分",
+      "purpose": "HR/LR配对关系来自TextZoom；主路输入始终为真实LR。"
+    },
+    "img-1": {
+      "explain": "原始数据只读",
+      "purpose": "HR/LR配对关系来自TextZoom；主路输入始终为真实LR。"
+    },
+    "img-2": {
+      "explain": "OpenCV彩色读取",
+      "purpose": "HR/LR配对关系来自TextZoom；主路输入始终为真实LR。"
+    },
+    "img-3": {
+      "explain": "不是由HR临时合成",
+      "purpose": "HR/LR配对关系来自TextZoom；主路输入始终为真实LR。"
+    },
+    "rs-0": {
+      "explain": "三个通道",
+      "purpose": "所有组使用相同预处理；没有随机图像增强、多尺度分辨率或分桶。"
+    },
+    "rs-1": {
+      "explain": "固定32×100，不补边",
+      "purpose": "所有组使用相同预处理；没有随机图像增强、多尺度分辨率或分桶。"
+    },
+    "rs-2": {
+      "explain": "3×32×100",
+      "purpose": "所有组使用相同预处理；没有随机图像增强、多尺度分辨率或分桶。"
+    },
+    "rs-3": {
+      "explain": "像素映射至[−1,1]",
+      "purpose": "所有组使用相同预处理；没有随机图像增强、多尺度分辨率或分桶。"
+    },
+    "stem-0": {
+      "explain": "3×32×100",
+      "purpose": "使用官方SVTR v1编码器，入口结构和预训练初始化未替换。"
+    },
+    "stem-1": {
+      "explain": "官方Conv PatchEmbed",
+      "purpose": "使用官方SVTR v1编码器，入口结构和预训练初始化未替换。"
+    },
+    "stem-2": {
+      "explain": "保留二维邻域",
+      "purpose": "使用官方SVTR v1编码器，入口结构和预训练初始化未替换。"
+    },
+    "stem-3": {
+      "explain": "进入SVTR阶段",
+      "purpose": "使用官方SVTR v1编码器，入口结构和预训练初始化未替换。"
+    },
+    "mix-0": {
+      "explain": "SVTR第一阶段通过局部混合提取相邻笔画关系；这里只画特征网格与局部窗口，不表示新增卷积层。",
+      "shape": "配置：通道128，6个块",
+      "purpose": "官方编码器结构保留，未登记替换候选。"
+    },
+    "mix-1": {
+      "explain": "通道256 · 6个块",
+      "purpose": "编码器未改；未将其他实验的特征蒸馏、投影或新增Neck画进当前方法。"
+    },
+    "mix-2": {
+      "explain": "第三阶段通过全局注意力建立远距离视觉关系，输出供CPPD读取的视觉序列。",
+      "shape": "配置：通道384，4个块；最终50个视觉token",
+      "purpose": "官方编码器结构保留，未把SMTR的Focal模块或替换方案移入此实验。"
+    },
+    "mix-3": {
+      "explain": "50 tokens × 384",
+      "purpose": "编码器未改；未将其他实验的特征蒸馏、投影或新增Neck画进当前方法。"
+    },
+    "mix-norm": {
+      "explain": "官方归一化保留",
+      "purpose": "编码器未改；未将其他实验的特征蒸馏、投影或新增Neck画进当前方法。"
+    },
+    "mix-ffn": {
+      "explain": "官方块结构保留",
+      "purpose": "编码器未改；未将其他实验的特征蒸馏、投影或新增Neck画进当前方法。"
+    },
+    "cppd-features": {
+      "explain": "50个视觉token",
+      "purpose": "第一行是CPPD内部计算。下方均为训练约束/梯度关联；HR教师不接入推理前向。承重为候选，尚未做逐项拆除消融。"
+    },
+    "cppd-nodes": {
+      "explain": "位置查询与视觉token交互。训练时另有字符计数节点；推理路径保留位置与视觉表征，不执行CTC对齐。",
+      "shape": "设计维度：视觉50×384；位置查询26×384",
+      "purpose": "解码器结构来自官方CPPD，此实验没有替换这些注意力模块。"
+    },
+    "cppd-edge": {
+      "explain": "位置查询通过边注意力读取视觉表征，为各个字符位置形成用于分类的特征。",
+      "shape": "设计维度：[B,26,384] → 字符分类",
+      "purpose": "这里的注意力是CPPD已有结构；绿色训练标记不代表新加了这层。"
+    },
+    "cppd-classifier": {
+      "explain": "对26个位置并行输出37类分数：数字、小写字母和EOS。按首次EOS截断，不使用CTC blank或重复合并。",
+      "shape": "[B,26,384] → [B,26,37]",
+      "purpose": "显示的是分类机制，不是对当前样本实测得到的注意力或激活图。"
+    },
+    "gt-supervision": {
+      "explain": "保留CPPD原有的字符、字符计数与位置占用三项真值监督。KD是新增项，没有把真实标签监督替换掉。",
+      "shape": "字符：[B,26,37]；计数：[B,37,25]；占用：[B,26]",
+      "purpose": "真实标签提供训练锚点。当前只有组合对照，没有逐项移除三种监督的消融。"
+    },
+    "hr-teacher": {
+      "explain": "固定教师只读取配对HR，离线保存字符概率。学生读取真实LR，用这些软目标计算字符KL；教师参数不参与反向传播。",
+      "shape": "设计维度：HR → 教师 → [B,26,37]；LR → 学生 → [B,26,37]",
+      "purpose": "仅训练时增加知识约束。组合已做三种子评测，尚未证明教师置信度或冻结机制各自不可缺少。"
+    },
+    "quality-course": {
+      "explain": "真实LR主路连续训练30轮；另一分支共享同一学生参数，依次使用LR、MR、HR各10轮。两份完整监督各乘0.5。",
+      "shape": "主路：LR × 30轮；辅助：LR₁₋₁₀ → MR₁₁₋₂₀ → HR₂₁₋₃₀",
+      "purpose": "这是辅助输入的质量课程，不是反向蒸馏；两个分支分别前向，不拼接特征。"
+    },
+    "p-0": {
+      "explain": "26个位置，各37类",
+      "purpose": "37类=数字、小写字母及EOS；没有CTC blank对齐或重复字符折叠。"
+    },
+    "p-1": {
+      "explain": "逐位置字符分布",
+      "purpose": "37类=数字、小写字母及EOS；没有CTC blank对齐或重复字符折叠。"
+    },
+    "p-2": {
+      "explain": "每个位置选概率最高类",
+      "purpose": "37类=数字、小写字母及EOS；没有CTC blank对齐或重复字符折叠。"
+    },
+    "p-3": {
+      "explain": "首个结束符决定长度",
+      "purpose": "37类=数字、小写字母及EOS；没有CTC blank对齐或重复字符折叠。"
+    },
+    "out-0": {
+      "explain": "读取每个位置",
+      "purpose": "图片与标注均为真实记录。显示的评分文本经过相同规范化；不把标点差异算作另一个词表的结果。"
+    },
+    "out-1": {
+      "explain": "结束符之后不输出",
+      "purpose": "图片与标注均为真实记录。显示的评分文本经过相同规范化；不把标点差异算作另一个词表的结果。"
+    },
+    "out-2": {
+      "explain": "例如 book 中两个o",
+      "purpose": "图片与标注均为真实记录。显示的评分文本经过相同规范化；不把标点差异算作另一个词表的结果。"
+    },
+    "out-3": {
+      "explain": "小写＋字母数字",
+      "purpose": "图片与标注均为真实记录。显示的评分文本经过相同规范化；不把标点差异算作另一个词表的结果。"
+    },
+    "ds-0": {
+      "explain": "16522个固定ID",
+      "purpose": "沿用原划分与8个训练排除；规范化后空标签仍保留，训练使用EOS-only目标。"
+    },
+    "ds-1": {
+      "explain": "837图，只用于选方法",
+      "purpose": "沿用原划分与8个训练排除；规范化后空标签仍保留，训练使用EOS-only目标。"
+    },
+    "ds-2": {
+      "explain": "标签共享，原始数据只读",
+      "purpose": "沿用原划分与8个训练排除；规范化后空标签仍保留，训练使用EOS-only目标。"
+    },
+    "ds-3": {
+      "explain": "4373图，不用于课程调参",
+      "purpose": "沿用原划分与8个训练排除；规范化后空标签仍保留，训练使用EOS-only目标。"
+    },
+    "prep-0": {
+      "explain": "配对HR/LR均可读",
+      "purpose": "无随机增强、不分桶；质量辅助是训练输入支路，不是新增推理超分辨率模块。"
+    },
+    "prep-1": {
+      "explain": "统一32×100",
+      "purpose": "无随机增强、不分桶；质量辅助是训练输入支路，不是新增推理超分辨率模块。"
+    },
+    "prep-2": {
+      "explain": "[−1,1]",
+      "purpose": "无随机增强、不分桶；质量辅助是训练输入支路，不是新增推理超分辨率模块。"
+    },
+    "prep-3": {
+      "explain": "batch128，保留末批",
+      "purpose": "无随机增强、不分桶；质量辅助是训练输入支路，不是新增推理超分辨率模块。"
+    },
+    "st-0": {
+      "explain": "每轮始终保留",
+      "purpose": "第三张卡表示分别调用同一模型，不拼接或融合两个分支的特征。固定教师预测离线缓存，不在这两次学生前向中。"
+    },
+    "st-1": {
+      "explain": "不是两个独立学生",
+      "purpose": "第三张卡表示分别调用同一模型，不拼接或融合两个分支的特征。固定教师预测离线缓存，不在这两次学生前向中。"
+    },
+    "st-2": {
+      "explain": "真实LR及当期辅助图",
+      "purpose": "第三张卡表示分别调用同一模型，不拼接或融合两个分支的特征。固定教师预测离线缓存，不在这两次学生前向中。"
+    },
+    "st-3": {
+      "explain": "主路0.5＋辅助0.5",
+      "purpose": "第三张卡表示分别调用同一模型，不拼接或融合两个分支的特征。固定教师预测离线缓存，不在这两次学生前向中。"
+    },
+    "student-aux": {
+      "explain": "真实LR主路连续训练30轮；另一分支共享同一学生参数，依次使用LR、MR、HR各10轮。两份完整监督各乘0.5。",
+      "shape": "主路：LR × 30轮；辅助：LR₁₋₁₀ → MR₁₁₋₂₀ → HR₂₁₋₃₀",
+      "purpose": "这是辅助输入的质量课程，不是反向蒸馏；两个分支分别前向，不拼接特征。"
+    },
+    "kd-logprob": {
+      "explain": "从原始logits计算",
+      "purpose": "这是新增KD支路：原有真值监督完整保留，没有将CE替换为KL。当前Reverse-KD不使用5/10/10/5调度或梯度范数限制。"
+    },
+    "kd-position": {
+      "explain": "仅有效字符及EOS位置",
+      "purpose": "这是新增KD支路：原有真值监督完整保留，没有将CE替换为KL。当前Reverse-KD不使用5/10/10/5调度或梯度范数限制。"
+    },
+    "kd-weight": {
+      "explain": "教师序列几何平均置信度",
+      "purpose": "这是新增KD支路：原有真值监督完整保留，没有将CE替换为KL。当前Reverse-KD不使用5/10/10/5调度或梯度范数限制。"
+    },
+    "kd-total": {
+      "explain": "0.5主监督＋0.5辅助监督＋λKD",
+      "purpose": "这是新增KD支路：原有真值监督完整保留，没有将CE替换为KL。当前Reverse-KD不使用5/10/10/5调度或梯度范数限制。"
+    },
+    "loss-gt": {
+      "explain": "保留CPPD原有的字符、字符计数与位置占用三项真值监督。KD是新增项，没有把真实标签监督替换掉。",
+      "shape": "字符：[B,26,37]；计数：[B,37,25]；占用：[B,26]",
+      "purpose": "真实标签提供训练锚点。当前只有组合对照，没有逐项移除三种监督的消融。"
+    },
+    "loss-teacher": {
+      "explain": "固定教师只读取配对HR，离线保存字符概率。学生读取真实LR，用这些软目标计算字符KL；教师参数不参与反向传播。",
+      "shape": "设计维度：HR → 教师 → [B,26,37]；LR → 学生 → [B,26,37]",
+      "purpose": "仅训练时增加知识约束。组合已做三种子评测，尚未证明教师置信度或冻结机制各自不可缺少。"
+    },
+    "loss-schedule": {
+      "explain": "真实LR主路连续训练30轮；另一分支共享同一学生参数，依次使用LR、MR、HR各10轮。两份完整监督各乘0.5。",
+      "shape": "主路：LR × 30轮；辅助：LR₁₋₁₀ → MR₁₁₋₂₀ → HR₂₁₋₃₀",
+      "purpose": "这是辅助输入的质量课程，不是反向蒸馏；两个分支分别前向，不拼接特征。"
+    },
+    "bw-0": {
+      "explain": "监督＋当前启用的KD",
+      "purpose": "当前Reverse-KD采用常规loss.backward。Progressive-Cap是另一个首筛组，不能混画到当前方法。"
+    },
+    "bw-1": {
+      "explain": "只更新学生参数",
+      "purpose": "当前Reverse-KD采用常规loss.backward。Progressive-Cap是另一个首筛组，不能混画到当前方法。"
+    },
+    "bw-2": {
+      "explain": "最大范数5",
+      "purpose": "当前Reverse-KD采用常规loss.backward。Progressive-Cap是另一个首筛组，不能混画到当前方法。"
+    },
+    "bw-3": {
+      "explain": "没有范数比限制或冲突投影",
+      "purpose": "当前Reverse-KD采用常规loss.backward。Progressive-Cap是另一个首筛组，不能混画到当前方法。"
+    },
+    "op-0": {
+      "explain": "β=(0.9,0.99)，wd=0.05",
+      "purpose": "初始预训练权重与优化配方一致。没有额外学习率预热；KD的首轮线性启用不等于学习率预热。"
+    },
+    "op-1": {
+      "explain": "1e−4",
+      "purpose": "初始预训练权重与优化配方一致。没有额外学习率预热；KD的首轮线性启用不等于学习率预热。"
+    },
+    "op-2": {
+      "explain": "3900次更新",
+      "purpose": "初始预训练权重与优化配方一致。没有额外学习率预热；KD的首轮线性启用不等于学习率预热。"
+    },
+    "op-3": {
+      "explain": "30轮，batch128，BF16",
+      "purpose": "初始预训练权重与优化配方一致。没有额外学习率预热；KD的首轮线性启用不等于学习率预热。"
+    }
+  },
+  "detailFigures": {
+    "hr-teacher": {
+      "viewBox": "0 0 360 108",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 5,
+            "y": 8,
+            "width": 40,
+            "height": 25,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 25,
+            "y": 24
+          },
+          "text": "HR"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M48 20H70m-4-3 4 3-4 3"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 73,
+            "y": 8,
+            "width": 84,
+            "height": 25,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 115,
+            "y": 24
+          },
+          "text": "固定教师"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M160 20H192"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 210,
+            "y": 24
+          },
+          "text": "pT · detach"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 5,
+            "y": 68,
+            "width": 40,
+            "height": 25,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 25,
+            "y": 84
+          },
+          "text": "LR"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M48 80H70m-4-3 4 3-4 3"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 73,
+            "y": 68,
+            "width": 84,
+            "height": 25,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 115,
+            "y": 84
+          },
+          "text": "学生"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M160 80H192"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 210,
+            "y": 84
+          },
+          "text": "log pS"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M245 20H274V46H291M245 80H274V57H291"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 295,
+            "y": 36,
+            "width": 57,
+            "height": 32,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 323,
+            "y": 56
+          },
+          "text": "KL"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 158,
+            "y": 51
+          },
+          "text": "教师不更新，学生学习"
+        }
+      ]
+    },
+    "quality-course": {
+      "viewBox": "0 0 360 108",
+      "shapes": [
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 43,
+            "y": 20
+          },
+          "text": "LR主路"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M80 17H282m-5-3 5 3-5 3"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 204,
+            "y": 36
+          },
+          "text": "连续30轮"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 8,
+            "y": 58,
+            "width": 80,
+            "height": 28,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 48,
+            "y": 76
+          },
+          "text": "LR · 10轮"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M92 72H125"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 129,
+            "y": 58,
+            "width": 80,
+            "height": 28,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 169,
+            "y": 76
+          },
+          "text": "MR · 10轮"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M213 72H245"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 249,
+            "y": 58,
+            "width": 100,
+            "height": 28,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 299,
+            "y": 76
+          },
+          "text": "HR · 10轮"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 180,
+            "y": 104
+          },
+          "text": "辅助路与主路共享学生参数，分别前向"
+        }
+      ]
+    },
+    "gt-supervision": {
+      "viewBox": "0 0 360 108",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 5,
+            "y": 8,
+            "width": 110,
+            "height": 24,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 60,
+            "y": 24
+          },
+          "text": "字符交叉熵"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 5,
+            "y": 42,
+            "width": 110,
+            "height": 24,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 60,
+            "y": 58
+          },
+          "text": "计数交叉熵"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 5,
+            "y": 76,
+            "width": 110,
+            "height": 24,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 60,
+            "y": 92
+          },
+          "text": "占用BCE"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M120 20H170L228 53M120 54H228M120 88H170L228 55"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 231,
+            "y": 37,
+            "width": 110,
+            "height": 34,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 286,
+            "y": 58
+          },
+          "text": "完整真值监督"
+        }
+      ]
+    },
+    "loss-teacher": {
+      "viewBox": "0 0 360 108",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 5,
+            "y": 8,
+            "width": 40,
+            "height": 25,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 25,
+            "y": 24
+          },
+          "text": "HR"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M48 20H70m-4-3 4 3-4 3"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 73,
+            "y": 8,
+            "width": 84,
+            "height": 25,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 115,
+            "y": 24
+          },
+          "text": "固定教师"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M160 20H192"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 210,
+            "y": 24
+          },
+          "text": "pT · detach"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 5,
+            "y": 68,
+            "width": 40,
+            "height": 25,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 25,
+            "y": 84
+          },
+          "text": "LR"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M48 80H70m-4-3 4 3-4 3"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 73,
+            "y": 68,
+            "width": 84,
+            "height": 25,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 115,
+            "y": 84
+          },
+          "text": "学生"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M160 80H192"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 210,
+            "y": 84
+          },
+          "text": "log pS"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M245 20H274V46H291M245 80H274V57H291"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 295,
+            "y": 36,
+            "width": 57,
+            "height": 32,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 323,
+            "y": 56
+          },
+          "text": "KL"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 158,
+            "y": 51
+          },
+          "text": "教师不更新，学生学习"
+        }
+      ]
+    },
+    "loss-schedule": {
+      "viewBox": "0 0 360 108",
+      "shapes": [
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 43,
+            "y": 20
+          },
+          "text": "LR主路"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M80 17H282m-5-3 5 3-5 3"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 204,
+            "y": 36
+          },
+          "text": "连续30轮"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 8,
+            "y": 58,
+            "width": 80,
+            "height": 28,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 48,
+            "y": 76
+          },
+          "text": "LR · 10轮"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M92 72H125"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 129,
+            "y": 58,
+            "width": 80,
+            "height": 28,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 169,
+            "y": 76
+          },
+          "text": "MR · 10轮"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M213 72H245"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 249,
+            "y": 58,
+            "width": 100,
+            "height": 28,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 299,
+            "y": 76
+          },
+          "text": "HR · 10轮"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 180,
+            "y": 104
+          },
+          "text": "辅助路与主路共享学生参数，分别前向"
+        }
+      ]
+    },
+    "student-aux": {
+      "viewBox": "0 0 360 108",
+      "shapes": [
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 43,
+            "y": 20
+          },
+          "text": "LR主路"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M80 17H282m-5-3 5 3-5 3"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 204,
+            "y": 36
+          },
+          "text": "连续30轮"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 8,
+            "y": 58,
+            "width": 80,
+            "height": 28,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 48,
+            "y": 76
+          },
+          "text": "LR · 10轮"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M92 72H125"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 129,
+            "y": 58,
+            "width": 80,
+            "height": 28,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 169,
+            "y": 76
+          },
+          "text": "MR · 10轮"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M213 72H245"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 249,
+            "y": 58,
+            "width": 100,
+            "height": 28,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 299,
+            "y": 76
+          },
+          "text": "HR · 10轮"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 180,
+            "y": 104
+          },
+          "text": "辅助路与主路共享学生参数，分别前向"
+        }
+      ]
+    },
+    "loss-gt": {
+      "viewBox": "0 0 360 108",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 5,
+            "y": 8,
+            "width": 110,
+            "height": 24,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 60,
+            "y": 24
+          },
+          "text": "字符交叉熵"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 5,
+            "y": 42,
+            "width": 110,
+            "height": 24,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 60,
+            "y": 58
+          },
+          "text": "计数交叉熵"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 5,
+            "y": 76,
+            "width": 110,
+            "height": 24,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 60,
+            "y": 92
+          },
+          "text": "占用BCE"
+        },
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M120 20H170L228 53M120 54H228M120 88H170L228 55"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 231,
+            "y": 37,
+            "width": 110,
+            "height": 34,
+            "rx": 3
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 286,
+            "y": 58
+          },
+          "text": "完整真值监督"
+        }
+      ]
+    }
+  },
+  "changeLabel": "本实验改动 · 仅训练",
+  "experiment": {
+    "name": "反向蒸馏对照",
+    "status": "合成演示",
+    "result": "图示、标注、转写和指标均为合成示例。",
+    "baselineName": "基线",
+    "currentName": "反向蒸馏"
+  },
+  "samples": [
+    {
+      "tab": "重复字符",
+      "id": "demo-repeat",
+      "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22128%22%20height%3D%2232%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.75%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Ewill%3C/text%3E%3C/svg%3E",
+      "hrImage": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22256%22%20height%3D%2264%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.07%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Ewill%3C/text%3E%3C/svg%3E",
+      "label": "will",
+      "scoreLabel": "will",
+      "output": "will",
+      "baselineOutput": "wil",
+      "correct": true,
+      "baselineCorrect": false,
+      "source": "合成示例"
+    },
+    {
+      "tab": "短词",
+      "id": "demo-short",
+      "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22128%22%20height%3D%2232%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.75%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Ego%3C/text%3E%3C/svg%3E",
+      "hrImage": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22256%22%20height%3D%2264%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.07%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Ego%3C/text%3E%3C/svg%3E",
+      "label": "go",
+      "scoreLabel": "go",
+      "output": "go",
+      "baselineOutput": "g",
+      "correct": true,
+      "baselineCorrect": false,
+      "source": "合成示例"
+    },
+    {
+      "tab": "模糊",
+      "id": "demo-blur",
+      "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22128%22%20height%3D%2232%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.75%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Escope%3C/text%3E%3C/svg%3E",
+      "hrImage": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22256%22%20height%3D%2264%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.07%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Escope%3C/text%3E%3C/svg%3E",
+      "label": "scope",
+      "scoreLabel": "scope",
+      "output": "scooe",
+      "baselineOutput": "scope",
+      "correct": false,
+      "baselineCorrect": true,
+      "source": "合成示例"
+    },
+    {
+      "tab": "长文本",
+      "id": "demo-long",
+      "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22128%22%20height%3D%2232%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.75%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Eresearch%3C/text%3E%3C/svg%3E",
+      "hrImage": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22256%22%20height%3D%2264%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.07%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Eresearch%3C/text%3E%3C/svg%3E",
+      "label": "research",
+      "scoreLabel": "research",
+      "output": "research",
+      "baselineOutput": "researc",
+      "correct": true,
+      "baselineCorrect": false,
+      "source": "合成示例"
+    }
+  ],
+  "evidence": {
+    "tables": [
+      {
+        "title": "配对对照 · 合成结果",
+        "headers": [
+          "方法",
+          "划分",
+          "词准",
+          "CER"
+        ],
+        "rows": [
+          [
+            "LR-only",
+            "Demo",
+            "70.20%",
+            "19.60%"
+          ],
+          [
+            "反向蒸馏",
+            "Demo",
+            "72.00%",
+            "18.40%"
+          ]
+        ]
+      }
+    ],
+    "sections": [],
+    "sources": [
+      {
+        "name": "演示数据说明",
+        "url": "../showcase/content/demo-str-kd.txt"
+      }
+    ]
+  }
+}

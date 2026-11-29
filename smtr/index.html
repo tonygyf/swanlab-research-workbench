@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../showcase/assets/swanlab-blue.svg">
+<meta name="color-scheme" content="light">
+<title>SMTR × FocalSVTR | 识别链路拆解</title>
+<link rel="stylesheet" href="workbench.css?v=slots-20261129">
+<script src="figures.js" defer></script>
+<script src="workbench.js?v=slots-20261129" defer></script>
+<script src="activity.js?v=early-confirm-20261129" defer></script>
+</head>
+<body>
+<main>
+  <span class="demo-notice" role="note">合成演示 · 图像、指标与进度均为生成示例</span>
+  <div id="status-bar" class="status-bar">
+    <div class="status-line"><strong id="status-summary">正在读取 SMTR 替换训练状态…</strong><time id="activity-meta">等待更新时间</time></div>
+    <div id="queue-progress"><div id="segment-track"></div><div class="status-facts"><span id="status-duration"></span><span id="status-attention" role="status"></span></div></div>
+  </div>
+  <nav class="workspace-tabs" aria-label="SMTR 工作区">
+    <button id="results-tab" type="button" aria-pressed="true">实验结果</button>
+    <button id="walk-tab" type="button" aria-pressed="false">链路拆解</button>
+    <button id="methods-tab" type="button" aria-pressed="false">方法分支</button>
+  </nav>
+
+  <section id="walk">
+    <div class="intro">
+      <div><h1>从图像到文字</h1><p>沿着同一张样本，拆开模型，看看每个部件做了什么。</p></div>
+      <div class="actions"><button id="training-flow" aria-pressed="false">训练数据流</button><button id="explode" aria-pressed="false" aria-controls="component-deck"><span>◇</span> 拆开部件</button><button id="play"><span>▷</span> 播放链路</button></div>
+    </div>
+
+    <section class="instrument" aria-label="可交互的模型分解图">
+      <div class="scene-top">
+        <div class="sample-switch" aria-label="选择示例"><button data-example="clean" aria-pressed="true">原图</button><button data-example="lowres" aria-pressed="false">低清</button><button data-example="long36" aria-pressed="false">长文本</button><button data-example="repeat" aria-pressed="false">重复子串</button></div>
+        <span class="legend"><span id="train-key" hidden>实线 · 前向与标注　虚线 · 梯度</span><span><i class="architecture-active"></i> 蓝框 · 正在训练　绿标 · 待确认领先或已晋级　暖色 · 消融高影响　红色 · 已确认承重</span></span>
+      </div>
+      <div id="replacement-overview" class="replacement-overview" aria-label="模块替换实验进度" hidden></div>
+      <div class="diagram" id="diagram">
+        <div class="rail"></div>
+        <div class="feedback">把读到的新字放回子串</div><span id="flow-signal" aria-hidden="true"></span>
+        <button class="part image-part" data-stage="image" aria-pressed="true">
+          <span class="drawing photo"><img id="sample-image" alt="合成样本"></span>
+          <strong>文字图像</strong><small>输入</small>
+        </button>
+        <button class="part stem-part" data-stage="stem" aria-pressed="false">
+          <span class="drawing stem"><i></i><i></i><i></i><i></i></span>
+          <strong>卷积入口</strong><small>切成特征网格</small>
+        </button>
+        <button class="part mix-part" data-stage="mix" aria-pressed="false">
+          <span class="drawing mixer"><i></i><i></i><i></i><i></i><i></i></span>
+          <strong>FocalSVTR</strong><small>看远近笔画</small>
+        </button>
+        <button class="part prompt-part" data-stage="prompt" aria-pressed="false">
+          <span class="drawing prompt" id="prompt-tokens" aria-hidden="true"></span>
+          <strong id="prompt-title">已读子串</strong><small id="prompt-caption">记住最近五字</small>
+        </button>
+        <button class="part match-part" data-stage="match" aria-pressed="false">
+          <span class="drawing matcher"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <strong>找图中位置</strong><small>对齐图像和子串</small>
+        </button>
+        <button class="part read-part" data-stage="read" aria-pressed="false">
+          <span class="drawing read"><span id="read-token">—</span></span>
+          <strong id="read-title">读出下一字</strong><small id="read-caption">重复到结束</small>
+        </button>
+        <button class="part output-part" data-stage="output" aria-pressed="false">
+          <span class="drawing output"><span id="output-text">—</span></span>
+          <strong>识别结果</strong><small id="output-mode">逐字输出</small>
+        </button>
+        <section id="training-map" aria-label="原链路上的训练数据流" hidden>
+          <svg id="training-wires" aria-hidden="true"></svg>
+          <div class="training-ports">
+            <button class="train-augment" data-train="noaug"><b>图像增强</b><span>像素送回卷积入口</span></button>
+            <button class="train-label" data-train="noreg"><b>人工标注</b><span id="training-example-text"></span></button>
+            <div class="train-target"><b>正确邻字</b><span id="training-answer-text">正向 / 反向答案</span></div>
+            <button class="train-loss" data-train="noprev"><b>交叉熵</b><span>字符分数与答案</span></button>
+            <div class="train-update"><b>AdamW 更新</b><span>梯度回到编解码器</span></div>
+          </div>
+        </section>
+      </div>
+      <div id="component-deck" class="component-deck" hidden>
+        <svg id="component-wires" aria-hidden="true"></svg>
+        <div id="component-columns"></div>
+        <aside id="replacement-track" aria-label="候选替换支路" hidden></aside>
+      </div>
+    </section>
+
+    <section id="inspector" class="inspector" aria-live="polite">
+      <div class="inspect-main">
+        <span class="tag" id="stage-kind">输入</span>
+        <h2 id="stage-name">文字图像</h2>
+        <p id="stage-explain"></p>
+        <div id="module-buttons" aria-label="部件内部"></div>
+      </div>
+      <div class="inspect-detail">
+        <div id="operator-demo" hidden></div>
+        <div id="stage-data"></div>
+        <div id="module-data"></div>
+      </div>
+    </section>
+  </section>
+
+  <section id="results" hidden>
+    <header class="results-masthead">
+      <span class="workspace-eyebrow">RESEARCH WORKSPACE</span>
+      <h1>场景文本识别</h1>
+      <p>SMTR 子串匹配 · 长文本验证与模块替换</p>
+      <div class="workspace-tags" aria-label="方法和数据集">
+        <span><b>FocalSVTR + SMTR</b> 方法</span>
+        <span><b>Union14M-L</b> 训练</span>
+        <span><b>768</b> LTB-dev</span>
+        <span><b>4,789</b> 正式 LTB</span>
+      </div>
+    </header>
+    <nav class="activity-nav" aria-label="实验结果分区">
+      <button type="button" data-result-view="overview" aria-pressed="true">总览</button>
+      <button type="button" data-result-view="activity" aria-pressed="false">实验动态</button>
+      <button type="button" data-result-view="evidence" data-phase="screen" aria-pressed="false">验证与消融</button>
+      <button type="button" data-result-view="evidence" data-phase="heldout" aria-pressed="false">官方 LTB</button>
+      <button type="button" data-result-view="evidence" data-phase="replacement" aria-pressed="false">候选替换</button>
+    </nav>
+    <section id="result-overview" data-result-panel="overview" aria-label="实验总览">
+      <section id="best-result" class="results-spotlight" aria-label="关键实验结果">
+        <p>正在读取成绩…</p>
+      </section>
+      <section id="paper-baseline" class="results-surface" aria-labelledby="paper-baseline-heading">
+        <h2 id="paper-baseline-heading">论文基线复现</h2>
+        <p class="activity-followup">SMTR + FocalSVTR · 合成数据上的页面示范</p>
+        <div class="table-scroll">
+          <table><thead><tr><th scope="col">基准</th><th scope="col">论文</th><th scope="col">本地复现</th><th scope="col">差值</th></tr></thead><tbody id="paper-baseline-rows"></tbody></table>
+        </div>
+        <p class="activity-followup">表格中的分数为合成示例，不能用于复现实验结论。</p>
+      </section>
+    </section>
+    <section class="results-surface" id="experiment-activity" data-result-panel="activity" aria-labelledby="activity-heading" hidden>
+      <div class="activity-header">
+        <div><h2 id="activity-heading">实验动态</h2><p id="activity-progress">正在读取训练进度…</p></div>
+        <a href="#replacement-results">去看与原结构的对照 →</a>
+      </div>
+      <p id="activity-forecast" class="activity-followup"></p>
+      <h3>正在运行</h3>
+      <p class="live-run-meta">W-Avg 衡量整段文字完全识别正确的比例。开发集成绩不能与正式 LTB 直接比较。</p>
+      <ul id="priority-training" aria-label="正在运行的实验"></ul>
+      <div id="activity-content"></div>
+      <h3>研究路线</h3>
+      <ol id="experiment-route" class="experiment-route"></ol>
+    </section>
+    <div class="results-surface" data-result-panel="evidence" hidden>
+      <div class="evidence-view" id="record-filter"><label>记录类型 <select id="phase"><option value="screen">不重训消融</option><option value="retrain">三种子重训</option><option value="heldout">正式 LTB</option><option value="replacement">候选替换</option><option value="ctc">CTC 迁移对照</option></select></label></div>
+      <div class="result-top"><div><h2 id="result-title">推理掉点排序</h2><p id="result-status" aria-live="polite">正在读取实验结果…</p><p id="training-status"></p></div><label id="subset-label">子集 <select id="subset"></select></label></div>
+      <p class="table-note" id="result-note">负数表示准确率下降。单次掉点只用于筛选，三次配对重训均下降至少 1 pp 才标记为承重。</p>
+      <div class="table-scroll"><table><thead><tr><th>部件</th><th id="overall-header">总体变化</th><th id="subset-header">原图变化</th><th id="removed-accuracy">拿掉后的准确率</th><th>证据</th></tr></thead><tbody id="rank"></tbody></table></div>
+      <details><summary>评测口径</summary><p>384 张独立验证原图，另外生成成对的模糊、低清、弯曲和 96 张使用验证词串排版生成的长行。总体是四类短文和长文均值的宏平均。长文按 26–35、36–55、56+ 分桶。论文测试集留给后续冻结对照。</p></details>
+    </div>
+  </section>
+  <section id="methods" hidden aria-labelledby="methods-heading">
+    <header class="results-masthead">
+      <span class="workspace-eyebrow">RESEARCH WORKSPACE</span>
+      <h1 id="methods-heading">方法分支</h1>
+      <p>SMTR 子串匹配 · 编码器与解码器替换</p>
+    </header>
+    <section class="results-surface method-placeholder" aria-labelledby="dyt-method-title">
+      <div class="activity-header">
+        <div><h2 id="dyt-method-title">子串提示内容端 · LayerNorm → DyT</h2><p>同图对照 · LTB-dev（768 张合成长行） · 固定切片缩放</p></div>
+        <span id="dyt-method-status" class="method-status">候选分支</span>
+      </div>
+      <div id="dyt-method-result"><p class="activity-followup">等待逐图结果核验。</p></div>
+      <details class="dyt-explore">
+        <summary>展开链路，查看 DyT 换在哪里</summary>
+        <ol class="dyt-flow">
+          <li>已读字符提示 + 位置向量</li>
+          <li><strong>LayerNorm → DyT</strong><small>在同一插槽逐元素压缩较大的输入</small></li>
+          <li>子串提示匹配</li>
+          <li>定位图中区域 → 读下一个字符</li>
+        </ol>
+        <p>原结构按每个提示向量的均值和方差归一化。DyT 改为 <code>γ · tanh(αx) + β</code>，让过大的输入在进入子串匹配时受到压缩。</p>
+        <p>待验证的解释：少数强响应受到压缩后，匹配能否更稳定地利用其它提示信息。</p>
+        <a href="#walk">打开完整链路 →</a>
+      </details>
+      <p class="activity-followup"><a href="#activity-heading">查看训练动态 →</a></p>
+    </section>
+  </section>
+  <div id="load-status" role="status"></div>
+</main>
+</body>
+</html>

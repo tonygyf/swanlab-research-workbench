@@ -1,0 +1,78 @@
+{
+  "examples": [
+    {
+      "id": "rescued",
+      "category": "rescued",
+      "target": "FOLLOW THE EXPERIMENT CHAIN",
+      "baseline": [
+        [
+          "FOLLOW ",
+          "equal"
+        ],
+        [
+          "A",
+          "replace"
+        ],
+        [
+          " EXPERIMENT CHAIN",
+          "equal"
+        ]
+      ],
+      "dyt": [
+        [
+          "FOLLOW ",
+          "equal"
+        ],
+        [
+          "THE",
+          "rescued"
+        ],
+        [
+          " EXPERIMENT CHAIN",
+          "equal"
+        ]
+      ]
+    },
+    {
+      "id": "regressed",
+      "category": "regressed",
+      "target": "READ THE MATCHED CHARACTER",
+      "baseline": [
+        [
+          "READ THE MATCHED CHARACTER",
+          "equal"
+        ]
+      ],
+      "dyt": [
+        [
+          "READ THE MATCHED ",
+          "equal"
+        ],
+        [
+          "CHRACTER",
+          "replace"
+        ]
+      ]
+    }
+  ],
+  "paired": [
+    {
+      "seed": 42,
+      "baseline": 0.73,
+      "dyt": 0.76
+    }
+  ],
+  "groups": {
+    "Demo": {
+      "total": 120,
+      "rescued": 5,
+      "regressed": 3
+    }
+  },
+  "baseline": {
+    "w_avg": 0.73
+  },
+  "dyt": {
+    "w_avg": 0.76
+  }
+}

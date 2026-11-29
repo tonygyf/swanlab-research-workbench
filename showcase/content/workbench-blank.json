@@ -1,0 +1,14 @@
+{
+  "name": "新实验项目",
+  "title": "科研工作台",
+  "description": "填写研究问题、数据划分和基线方法",
+  "theme": {"accent":"#426dac", "deep":"#224671", "soft":"#e6eefb", "heroDeep":"#172b44"},
+  "tags": [],
+  "goal": "填写基线、对照、选型范围与验收判据。",
+  "links": {},
+  "activity": {"format":"phases", "file":""},
+  "metrics": [{"label":"主要指标", "value":null, "unit":"%", "dataset":"", "split":"", "samples":null, "model":"", "evidence":"待验证"}],
+  "flow":{"description":"在配置里按实际前向顺序填写节点。", "nodes":[{"id":"input","title":"输入","input":"","output":""},{"id":"model","title":"模型","input":"","output":""},{"id":"result","title":"结果","input":"","output":""}]},
+  "methods": [],
+  "history": []
+}

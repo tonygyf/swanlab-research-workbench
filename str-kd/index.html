@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>str-kd · 链路</title>
+  <link rel="stylesheet" href="../smtr/workbench.css">
+  <link rel="stylesheet" href="../diagrams/chain-map.css">
+  <link rel="stylesheet" href="chain.css">
+  <script src="../diagrams/chain-figures.js" defer></script>
+  <script src="chain.js" defer></script>
+</head>
+<body>
+<main id="kd-app">
+  <header class="top"><div class="wordmark">str-kd <span>/</span> <span id="experiment-name"></span></div><small id="run-status"></small></header>
+  <div class="intro">
+    <div><h1 id="page-title"></h1><p id="subtitle"></p></div>
+    <div class="actions">
+      <button id="training-flow" aria-pressed="false">训练数据流</button>
+      <button id="explode" aria-expanded="false" aria-controls="focus-panel">拆开部件</button>
+      <button id="play" aria-pressed="false">▷ 播放链路</button>
+    </div>
+  </div>
+  <section class="instrument" aria-label="基线与当前实验的识别链路">
+    <div class="mode-bar"><div id="mode-switch" role="group" aria-label="链路对照模式"></div><span id="view-note"></span></div>
+    <div class="scene-top">
+      <div id="sample-tabs" class="sample-switch" role="group" aria-label="合成样本"></div>
+      <span id="sample-readout"></span>
+      <span class="legend"><i class="legend-base"></i>原版灰 <i class="legend-changed"></i>修改绿 <i class="legend-train"></i>训练橙</span>
+    </div>
+    <div id="chain-plane">
+      <svg id="chain-wires" aria-hidden="true"></svg>
+      <div id="main-chain" aria-label="主链"></div>
+      <section id="focus-panel" aria-label="选中节点的内部结构"></section>
+    </div>
+    <div id="other-nodes" aria-label="其他节点，点击展开"></div>
+  </section>
+  <section id="component-inspector" aria-label="部件放大详解" aria-live="polite">
+    <div class="inspect-main"><small id="inspect-kind"></small><h2 id="inspect-name"></h2><p id="inspect-explain"></p><div id="component-buttons" aria-label="选择详细部件"></div></div>
+    <div class="inspect-detail"><div id="large-figure"></div><strong id="inspect-shape"></strong><p id="inspect-purpose"></p><div id="inspect-links"></div></div>
+  </section>
+  <footer id="detail-bar" aria-live="polite"></footer>
+  <p id="experiment-result"></p>
+  <details id="evidence"><summary>实验记录与证据</summary><div id="evidence-body"></div></details>
+  <p id="load-status" role="status"></p>
+</main>
+</body>
+</html>

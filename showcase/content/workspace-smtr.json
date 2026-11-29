@@ -1,0 +1,43 @@
+{
+  "name": "SMTR",
+  "title": "子串匹配与长文本识别",
+  "description": "子串匹配与长文本识别 · Focal 调制中的局部卷积分支替换",
+  "accent": "#bd6b30",
+  "deep": "#92501f",
+  "chips": [
+    "SMTR",
+    "合成数据",
+    "Demo split"
+  ],
+  "goal": "用同一批合成样本检查Focal 调制中的局部卷积分支替换在演示工作流中的接入和指标记录方式。",
+  "flows": [
+    "文字裁片",
+    "卷积入口",
+    "Focal 调制",
+    "视觉与子串匹配",
+    "读出与反馈"
+  ],
+  "hero": [
+    "长文本 W-Avg · 候选分支",
+    "73.9%",
+    "合成演示 · Demo split",
+    "生成值，不代表真实实验。"
+  ],
+  "cards": [
+    [
+      "原结构基线",
+      "70.3%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ],
+    [
+      "等条件对照",
+      "72.1%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ]
+  ],
+  "chain": "/diagrams/modules.html?project=smtr",
+  "detail": "/charts/?project=smtr&view=curves",
+  "history": "/showcase/content/demo-smtr.txt"
+}

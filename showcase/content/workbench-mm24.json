@@ -1,0 +1,148 @@
+{
+  "name": "MM24",
+  "title": "ExtremeOCR 极端场景",
+  "description": "ExtremeOCR 极端场景 · 强光下的检测与识别分支",
+  "goal": "用同一批合成样本检查强光下的检测与识别分支在演示工作流中的接入和指标记录方式。",
+  "tags": [
+    "MM24",
+    "合成数据",
+    "Demo split"
+  ],
+  "theme": {
+    "accent": "#a87820",
+    "deep": "#7d5519",
+    "soft": "#edf2fb",
+    "heroDeep": "#7d5519"
+  },
+  "links": {
+    "native": "/charts/?project=mm24&view=curves",
+    "walk": "/diagrams/modules.html?project=mm24"
+  },
+  "activity": {
+    "format": "phases",
+    "file": "content/activity-mm24.json"
+  },
+  "metrics": [
+    {
+      "label": "原结构基线 · 端到端 Hmean",
+      "value": 74.9,
+      "unit": "%",
+      "dataset": "合成演示",
+      "split": "Demo",
+      "samples": 120,
+      "evidence": "由示例生成",
+      "model": "原结构基线"
+    },
+    {
+      "label": "等条件对照 · 端到端 Hmean",
+      "value": 76.7,
+      "unit": "%",
+      "dataset": "合成演示",
+      "split": "Demo",
+      "samples": 120,
+      "evidence": "由示例生成",
+      "model": "等条件对照"
+    },
+    {
+      "label": "候选分支 · 端到端 Hmean",
+      "value": 78.5,
+      "unit": "%",
+      "dataset": "合成演示",
+      "split": "Demo",
+      "samples": 120,
+      "evidence": "由示例生成",
+      "model": "候选分支"
+    }
+  ],
+  "flow": {
+    "description": "ExtremeOCR 极端场景 · 强光下的检测与识别分支",
+    "nodes": [
+      {
+        "id": "stage-0",
+        "title": "原图与眩光诊断",
+        "input": "场景图",
+        "output": "退化提示",
+        "figure": "photo",
+        "parts": [
+          "接收场景图。",
+          "执行原图与眩光诊断，产生退化提示。"
+        ]
+      },
+      {
+        "id": "stage-1",
+        "title": "LRANet++ 检测",
+        "input": "输入张量",
+        "output": "文字区域",
+        "figure": "scales",
+        "parts": [
+          "接收输入张量。",
+          "执行LRANet++ 检测，产生文字区域。"
+        ]
+      },
+      {
+        "id": "stage-2",
+        "title": "区域采样",
+        "input": "文字区域",
+        "output": "对齐区域特征",
+        "figure": "rowAttention",
+        "parts": [
+          "接收文字区域。",
+          "执行区域采样，产生对齐区域特征。",
+          "实验分支在此检查强光下的检测与识别分支。"
+        ]
+      },
+      {
+        "id": "stage-3",
+        "title": "识别头",
+        "input": "区域特征",
+        "output": "文字转写",
+        "figure": "logits",
+        "parts": [
+          "接收区域特征。",
+          "执行识别头，产生文字转写。"
+        ]
+      },
+      {
+        "id": "stage-4",
+        "title": "端到端结果",
+        "input": "框和文字",
+        "output": "检测与转写结果",
+        "figure": "target",
+        "parts": [
+          "接收框和文字。",
+          "执行端到端结果，产生检测与转写结果。"
+        ]
+      }
+    ]
+  },
+  "methods": [
+    {
+      "label": "原结构基线",
+      "stage": "stage-2",
+      "status": "合成演示",
+      "detail": "接收文字区域。 执行区域采样，产生对齐区域特征。 实验分支在此检查强光下的检测与识别分支。"
+    },
+    {
+      "label": "等条件对照",
+      "stage": "stage-2",
+      "status": "合成演示",
+      "detail": "接收文字区域。 执行区域采样，产生对齐区域特征。 实验分支在此检查强光下的检测与识别分支。"
+    },
+    {
+      "label": "候选分支",
+      "stage": "stage-2",
+      "status": "合成演示",
+      "detail": "强光下的检测与识别分支。替换前后沿用同一输入输出定义，结果仅为合成。"
+    }
+  ],
+  "history": [
+    {
+      "label": "公开演示数据说明",
+      "href": "/showcase/content/demo-mm24.txt"
+    },
+    {
+      "label": "合成实验记录",
+      "href": "/charts/?project=mm24&view=curves"
+    }
+  ]
+}

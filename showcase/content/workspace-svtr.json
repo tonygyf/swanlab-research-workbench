@@ -1,0 +1,43 @@
+{
+  "name": "SVTRv2",
+  "title": "课程与结构研究",
+  "description": "课程与结构研究 · 反向课程、Tiny 蒸馏和模块替换",
+  "accent": "#7654c2",
+  "deep": "#533b92",
+  "chips": [
+    "SVTRv2",
+    "合成数据",
+    "Demo split"
+  ],
+  "goal": "用同一批合成样本检查反向课程、Tiny 蒸馏和模块替换在演示工作流中的接入和指标记录方式。",
+  "flows": [
+    "LR 裁片与 MSR",
+    "Stem 与视觉编码器",
+    "SAFM 与 LSK",
+    "RCTC",
+    "CTC 解码"
+  ],
+  "hero": [
+    "字符微平均 F1 · 候选分支",
+    "72.75%",
+    "合成演示 · Demo split",
+    "生成值，不代表真实实验。"
+  ],
+  "cards": [
+    [
+      "原结构基线",
+      "69.15%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ],
+    [
+      "等条件对照",
+      "70.95%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ]
+  ],
+  "chain": "/diagrams/restart-chain.html",
+  "detail": "/research/focused/",
+  "history": "/research/focused/?view=archive"
+}

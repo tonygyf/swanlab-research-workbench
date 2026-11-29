@@ -1,0 +1,612 @@
+{
+  "repeat": {
+    "id": "demo-repeat",
+    "target": "will",
+    "views": {
+      "lr": {
+        "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22128%22%20height%3D%2232%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.75%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Ewill%3C/text%3E%3C/svg%3E",
+        "native": [
+          128,
+          32
+        ],
+        "resize": [
+          128,
+          32
+        ],
+        "prediction": "will",
+        "frames": [
+          "",
+          "w",
+          "w",
+          "",
+          "i",
+          "i",
+          "",
+          "l",
+          "l",
+          "",
+          "l",
+          "l",
+          ""
+        ],
+        "probability": [
+          0.75,
+          0.795,
+          0.84,
+          0.885,
+          0.9299999999999999,
+          0.75,
+          0.795,
+          0.84,
+          0.885,
+          0.9299999999999999,
+          0.75,
+          0.795,
+          0.84
+        ],
+        "maps": {
+          "stem": [
+            [
+              0,
+              17,
+              34,
+              51,
+              68,
+              85,
+              7,
+              24,
+              41,
+              58,
+              75,
+              92,
+              14,
+              31,
+              48
+            ],
+            [
+              8,
+              26,
+              44,
+              62,
+              80,
+              3,
+              21,
+              39,
+              57,
+              75,
+              93,
+              16,
+              34,
+              52,
+              70
+            ],
+            [
+              16,
+              35,
+              54,
+              73,
+              92,
+              16,
+              35,
+              54,
+              73,
+              92,
+              16,
+              35,
+              54,
+              73,
+              92
+            ],
+            [
+              24,
+              44,
+              64,
+              84,
+              9,
+              29,
+              49,
+              69,
+              89,
+              14,
+              34,
+              54,
+              74,
+              94,
+              19
+            ],
+            [
+              32,
+              53,
+              74,
+              0,
+              21,
+              42,
+              63,
+              84,
+              10,
+              31,
+              52,
+              73,
+              94,
+              20,
+              41
+            ]
+          ]
+        }
+      },
+      "hr": {
+        "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22256%22%20height%3D%2264%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.07%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Ewill%3C/text%3E%3C/svg%3E",
+        "native": [
+          256,
+          64
+        ],
+        "resize": [
+          128,
+          32
+        ]
+      }
+    }
+  },
+  "short": {
+    "id": "demo-short",
+    "target": "go",
+    "views": {
+      "lr": {
+        "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22128%22%20height%3D%2232%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.75%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Ego%3C/text%3E%3C/svg%3E",
+        "native": [
+          128,
+          32
+        ],
+        "resize": [
+          128,
+          32
+        ],
+        "prediction": "go",
+        "frames": [
+          "",
+          "g",
+          "g",
+          "",
+          "o",
+          "o",
+          ""
+        ],
+        "probability": [
+          0.75,
+          0.795,
+          0.84,
+          0.885,
+          0.9299999999999999,
+          0.75,
+          0.795
+        ],
+        "maps": {
+          "stem": [
+            [
+              0,
+              17,
+              34,
+              51,
+              68,
+              85,
+              7,
+              24,
+              41,
+              58,
+              75,
+              92,
+              14,
+              31,
+              48
+            ],
+            [
+              8,
+              26,
+              44,
+              62,
+              80,
+              3,
+              21,
+              39,
+              57,
+              75,
+              93,
+              16,
+              34,
+              52,
+              70
+            ],
+            [
+              16,
+              35,
+              54,
+              73,
+              92,
+              16,
+              35,
+              54,
+              73,
+              92,
+              16,
+              35,
+              54,
+              73,
+              92
+            ],
+            [
+              24,
+              44,
+              64,
+              84,
+              9,
+              29,
+              49,
+              69,
+              89,
+              14,
+              34,
+              54,
+              74,
+              94,
+              19
+            ],
+            [
+              32,
+              53,
+              74,
+              0,
+              21,
+              42,
+              63,
+              84,
+              10,
+              31,
+              52,
+              73,
+              94,
+              20,
+              41
+            ]
+          ]
+        }
+      },
+      "hr": {
+        "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22256%22%20height%3D%2264%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.07%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Ego%3C/text%3E%3C/svg%3E",
+        "native": [
+          256,
+          64
+        ],
+        "resize": [
+          128,
+          32
+        ]
+      }
+    }
+  },
+  "blur": {
+    "id": "demo-blur",
+    "target": "scope",
+    "views": {
+      "lr": {
+        "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22128%22%20height%3D%2232%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.75%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Escope%3C/text%3E%3C/svg%3E",
+        "native": [
+          128,
+          32
+        ],
+        "resize": [
+          128,
+          32
+        ],
+        "prediction": "scooe",
+        "frames": [
+          "",
+          "s",
+          "s",
+          "",
+          "c",
+          "c",
+          "",
+          "o",
+          "o",
+          "",
+          "o",
+          "o",
+          "",
+          "e",
+          "e",
+          ""
+        ],
+        "probability": [
+          0.75,
+          0.795,
+          0.84,
+          0.885,
+          0.9299999999999999,
+          0.75,
+          0.795,
+          0.84,
+          0.885,
+          0.9299999999999999,
+          0.75,
+          0.795,
+          0.84,
+          0.885,
+          0.9299999999999999,
+          0.75
+        ],
+        "maps": {
+          "stem": [
+            [
+              0,
+              17,
+              34,
+              51,
+              68,
+              85,
+              7,
+              24,
+              41,
+              58,
+              75,
+              92,
+              14,
+              31,
+              48
+            ],
+            [
+              8,
+              26,
+              44,
+              62,
+              80,
+              3,
+              21,
+              39,
+              57,
+              75,
+              93,
+              16,
+              34,
+              52,
+              70
+            ],
+            [
+              16,
+              35,
+              54,
+              73,
+              92,
+              16,
+              35,
+              54,
+              73,
+              92,
+              16,
+              35,
+              54,
+              73,
+              92
+            ],
+            [
+              24,
+              44,
+              64,
+              84,
+              9,
+              29,
+              49,
+              69,
+              89,
+              14,
+              34,
+              54,
+              74,
+              94,
+              19
+            ],
+            [
+              32,
+              53,
+              74,
+              0,
+              21,
+              42,
+              63,
+              84,
+              10,
+              31,
+              52,
+              73,
+              94,
+              20,
+              41
+            ]
+          ]
+        }
+      },
+      "hr": {
+        "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22256%22%20height%3D%2264%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.07%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Escope%3C/text%3E%3C/svg%3E",
+        "native": [
+          256,
+          64
+        ],
+        "resize": [
+          128,
+          32
+        ]
+      }
+    }
+  },
+  "long": {
+    "id": "demo-long",
+    "target": "research",
+    "views": {
+      "lr": {
+        "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22128%22%20height%3D%2232%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.75%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Eresearch%3C/text%3E%3C/svg%3E",
+        "native": [
+          128,
+          32
+        ],
+        "resize": [
+          128,
+          32
+        ],
+        "prediction": "research",
+        "frames": [
+          "",
+          "r",
+          "r",
+          "",
+          "e",
+          "e",
+          "",
+          "s",
+          "s",
+          "",
+          "e",
+          "e",
+          "",
+          "a",
+          "a",
+          "",
+          "r",
+          "r",
+          "",
+          "c",
+          "c",
+          "",
+          "h",
+          "h",
+          ""
+        ],
+        "probability": [
+          0.75,
+          0.795,
+          0.84,
+          0.885,
+          0.9299999999999999,
+          0.75,
+          0.795,
+          0.84,
+          0.885,
+          0.9299999999999999,
+          0.75,
+          0.795,
+          0.84,
+          0.885,
+          0.9299999999999999,
+          0.75,
+          0.795,
+          0.84,
+          0.885,
+          0.9299999999999999,
+          0.75,
+          0.795,
+          0.84,
+          0.885,
+          0.9299999999999999
+        ],
+        "maps": {
+          "stem": [
+            [
+              0,
+              17,
+              34,
+              51,
+              68,
+              85,
+              7,
+              24,
+              41,
+              58,
+              75,
+              92,
+              14,
+              31,
+              48
+            ],
+            [
+              8,
+              26,
+              44,
+              62,
+              80,
+              3,
+              21,
+              39,
+              57,
+              75,
+              93,
+              16,
+              34,
+              52,
+              70
+            ],
+            [
+              16,
+              35,
+              54,
+              73,
+              92,
+              16,
+              35,
+              54,
+              73,
+              92,
+              16,
+              35,
+              54,
+              73,
+              92
+            ],
+            [
+              24,
+              44,
+              64,
+              84,
+              9,
+              29,
+              49,
+              69,
+              89,
+              14,
+              34,
+              54,
+              74,
+              94,
+              19
+            ],
+            [
+              32,
+              53,
+              74,
+              0,
+              21,
+              42,
+              63,
+              84,
+              10,
+              31,
+              52,
+              73,
+              94,
+              20,
+              41
+            ]
+          ]
+        }
+      },
+      "hr": {
+        "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22256%22%20height%3D%2264%22%20viewBox%3D%220%200%20128%2032%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.07%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%2232%22%20fill%3D%22%23bdd1d4%22/%3E%3Cpath%20d%3D%22M0%209L128%203M0%2029L128%2025%22%20stroke%3D%22%2391a9b8%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2223%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20font-size%3D%2221%22%20fill%3D%22%23264655%22%20filter%3D%22url%28%23b%29%22%3Eresearch%3C/text%3E%3C/svg%3E",
+        "native": [
+          256,
+          64
+        ],
+        "resize": [
+          128,
+          32
+        ]
+      }
+    }
+  }
+}

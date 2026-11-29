@@ -1,0 +1,43 @@
+{
+  "name": "Routing OCR",
+  "title": "退化路由",
+  "description": "退化路由 · 退化感知阈值和升级路由",
+  "accent": "#a35483",
+  "deep": "#7b365e",
+  "chips": [
+    "Routing OCR",
+    "合成数据",
+    "Demo split"
+  ],
+  "goal": "用同一批合成样本检查退化感知阈值和升级路由在演示工作流中的接入和指标记录方式。",
+  "flows": [
+    "文档或场景图",
+    "轻量 OCR",
+    "置信度与退化判定",
+    "按需转 VLM",
+    "合并结果与预算"
+  ],
+  "hero": [
+    "字符错误率 · 候选分支",
+    "11.9%",
+    "合成演示 · Demo split",
+    "生成值，不代表真实实验。"
+  ],
+  "cards": [
+    [
+      "原结构基线",
+      "12.8%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ],
+    [
+      "等条件对照",
+      "12.4%",
+      "合成演示 · Demo split",
+      "合成样本"
+    ]
+  ],
+  "chain": "/diagrams/modules.html?project=routing",
+  "detail": "/charts/?project=routing&view=curves",
+  "history": "/showcase/content/demo-routing.txt"
+}

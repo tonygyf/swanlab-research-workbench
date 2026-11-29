@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN" >
+<head>
+<meta charset="utf-8">
+<script src="/assets/root.js"></script>
+<script src="/dashboard/projects.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实验工作台</title>
+<link rel="stylesheet" href="/dashboard/studio.css">
+<link rel="stylesheet" href="/dashboard/workspace.css?v=2">
+<script src="/dashboard/workspace.js?v=2" defer></script>
+<link rel="icon" type="image/svg+xml" href="/showcase/assets/swanlab-blue.svg">
+</head>
+<body>
+<header class="workspace-top"><div class="workspace-brand"><span class="workspace-mark" aria-hidden="true">◇</span><b id="brand"></b></div><label><span class="sr">实验项目</span><select id="projects"></select></label><a id="native">原生训练曲线 ↗</a></header>
+<div class="workspace-shell">
+<aside><nav aria-label="快捷入口"><a id="workspace-home">实验工作台</a><a id="native-side">原生记录</a></nav>
+<section class="swan-live-panel" aria-label="运行任务"><div class="swan-live-header"><div class="swan-live-heading"><span class="swan-live-kicker">LIVE STATUS</span><strong>运行任务</strong></div></div><div class="swan-live-content" id="live" aria-live="polite">正在同步运行状态…</div></section></aside>
+<main>
+<div id="swan-hub-panel" class="dedicated-panel" hidden></div>
+<div id="workspace-content">
+<nav class="workspace-tabs" aria-label="工作区"><button data-mode="results" type="button">实验结果</button><button data-mode="walk" type="button">链路拆解</button><button data-mode="methods" type="button">方法分支</button></nav>
+<header class="workspace-intro"><div class="eyebrow">RESEARCH WORKSPACE</div><h1 id="title"></h1><p id="description"></p><div class="dataset-tags" id="chips"></div></header>
+<section id="results">
+<nav class="section-nav" aria-label="实验结果分区"><button data-section="overview" type="button">总览</button><button data-section="activity" type="button">实验动态</button><button data-section="comparison" type="button">对照结果</button><button data-section="history" type="button">历史证据</button></nav>
+<section data-pane="overview"><div id="spotlight"></div><section class="surface"><h2>实验目标</h2><p id="goal"></p><a id="paper" target="_blank" rel="noopener">论文入口 ↗</a></section></section>
+<section data-pane="activity" class="surface" hidden><h2>实验动态</h2><div id="activity"></div><p id="activity-source"></p><a id="activity-link">查看原生记录 ↗</a></section>
+<section data-pane="comparison" class="surface" hidden><h2>指标对照</h2><div class="table-scroll"><table><thead><tr><th>指标</th><th>分数</th><th>评测口径与证据</th></tr></thead><tbody id="comparison-rows"></tbody></table></div><a id="detail" target="_blank" rel="noopener">打开指标来源 ↗</a></section>
+<section data-pane="history" class="surface" hidden><h2>历史证据</h2><div id="sources"></div></section>
+</section>
+<section id="walk" class="surface" hidden><h2>从输入到结果</h2><ol id="flow"></ol><div id="flow-detail"></div><a id="chain" target="_blank" rel="noopener">打开项目原有链路 ↗</a></section>
+<section id="methods" class="surface" hidden><h2>方法分支</h2><p id="method-goal"></p><div id="branches"></div><a id="methods-link" target="_blank" rel="noopener">查看方法证据 ↗</a></section>
+</div>
+</main>
+</div>
+</body>
+</html>

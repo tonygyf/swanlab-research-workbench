@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="/assets/root.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__TITLE__</title>
+  <link rel="stylesheet" href="/showcase/assets/workspace.css">
+  <link rel="stylesheet" href="/showcase/assets/workbench.css">
+  <script id="site-config" type="application/json">__CONFIG__</script>
+  <script defer src="/showcase/assets/workbench.js"></script>
+<link rel="icon" type="image/svg+xml" href="/showcase/assets/swanlab-blue.svg">
+</head>
+<body>
+  <header class="workspace-top">
+    <div class="workspace-brand"><span class="workspace-mark" aria-hidden="true">◇</span><b id="brand">实验工作台</b></div>
+    <label class="project-picker"><span class="sr">实验项目</span><select id="projects"></select></label>
+    <a id="native" hidden>原生训练曲线 ↗</a>
+  </header>
+  <div class="workspace-shell">
+    <aside>
+      <nav aria-label="快捷入口"><a id="workspace-home" href="#results/overview">实验工作台</a><a id="native-side" hidden>原生记录 ↗</a></nav>
+      <section class="swan-live-panel" aria-labelledby="live-heading">
+        <span class="eyebrow">LIVE STATUS</span><h2 id="live-heading">运行任务</h2>
+        <div id="live" aria-live="polite">正在读取配置…</div>
+        <a id="activity-link" href="#results/activity">查看实验动态</a>
+      </section>
+    </aside>
+    <main id="workspace-content">
+      <nav id="workbench-tabs" class="workspace-tabs" aria-label="工作区"></nav>
+      <header class="workspace-intro">
+        <div class="eyebrow">RESEARCH WORKSPACE</div><h1 id="title">正在读取配置…</h1>
+        <p id="description"></p><div class="dataset-tags" id="chips"></div>
+      </header>
+      <div id="view"></div>
+    </main>
+  </div>
+</body>
+</html>
