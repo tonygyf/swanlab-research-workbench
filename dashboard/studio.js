@@ -284,7 +284,8 @@ if(kind==='native'){
  }
 
  // Curated native records: keep original links and visibility controls; archive is reversible.
- let archiveOpen=false, archiveBusy=false, archiveError=false;
+ let archiveOpen=project==='svtr'&&new URLSearchParams(location.search).get('scope')==='all';
+ let archiveBusy=false, archiveError=false;
  const projectStore=()=>qs('#app')?.__vue_app__?.config.globalProperties.$pinia?._s.get('project');
  const totalRecords=store=>window.__OCR_HUB__?.totalRuns??store.experiments.length;
  async function toggleArchive(){

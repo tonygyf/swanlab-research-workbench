@@ -23,17 +23,21 @@ const metricNames = {
   mm24: ['训练/总损失', '训练/文本损失', '训练/学习率', 'Demo/Precision', 'Demo/Recall', 'Demo/Hmean'],
   'str-kd': ['训练/整词损失', '训练/蒸馏损失', '训练/学习率', 'Demo/词准确率', 'Demo/CER', 'Demo/教师置信度']
 }[projectId];
-const names = ['基线', '方法对照', '候选方法', '历史基线', '历史对照', '历史候选'];
+const names = projectId === 'svtr' ? ['基线', '反向课程', 'Tiny 蒸馏', 'SAFM 替换', 'LSK 替换', '历史候选'] :
+  ['基线', '方法对照', '候选方法', '历史基线', '历史对照', '历史候选'];
 const palette = ['#4276e8', '#ee8a56', '#15aa91', '#9b64d3', '#ce516d', '#6b849c'];
 const time = '2026-01-15T00:00:00.000Z';
 const project = {id: 1, name: PROJECTS[projectId], description: demoNote, create_time: time, update_time: time,
   pinned_opened: 1, hidden_opened: 0, version: '0.10.3', charts: 1, logdir: '', colors: {light: palette, dark: palette}};
-const runs = names.map((name, i) => ({id: i+1, experiment_id: i+1, run_id: 'demo-'+(i+1),
-  name: `演示 · ${name}`, description: demoNote, sort: i, status: 1, show: Number(i<3),
-  light: palette[i], dark: palette[i], pinned_opened: 1, hidden_opened: 0, create_time: time, finish_time: time,
-  update_time: time, version: '0.10.3', hub_milestone: i<3, hub_archive: i>=3,
-  config: {seed:{value:11+i}, dataset:{value:'合成演示数据'}, split:{value:'Demo'}},
-  system: {hardware:{}, conda:{}, python:{}, system:{}, swanlab:{version:'0.10.3'}}}));
+const runs = names.map((name, i) => {
+  const milestone = projectId==='svtr' && scope==='replacement' ? [0,3,4].includes(i) : i<3;
+  return {id: i+1, experiment_id: i+1, run_id: 'demo-'+(i+1),
+    name: `演示 · ${name}`, description: demoNote, sort: i, status: 1, show: Number(milestone),
+    light: palette[i], dark: palette[i], pinned_opened: 1, hidden_opened: 0, create_time: time, finish_time: time,
+    update_time: time, version: '0.10.3', hub_milestone: milestone, hub_archive: !milestone,
+    config: {seed:{value:11+i}, dataset:{value:'合成演示数据'}, split:{value:'Demo'}},
+    system: {hardware:{}, conda:{}, python:{}, system:{}, swanlab:{version:'0.10.3'}}};
+});
 const level = Object.keys(PROJECTS).indexOf(projectId);
 const hidden = new Map();
 const pinned = new Map();
