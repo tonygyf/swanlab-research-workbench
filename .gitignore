@@ -19,3 +19,18 @@ dist/
 build/
 paper_assets/
 ppt_export/
+
+# Local credentials, environments and generated files
+.hf_token
+*.pem
+*.key
+.netrc
+.venv/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.mdb
+*.zip
+*.tar.gz
